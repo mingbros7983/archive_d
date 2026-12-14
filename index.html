@@ -396,8 +396,8 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 <div class="topbar" id="top">
   <div class="topbar-in">
     <ul class="tabs" id="top-tabs">
-      <li><a href="#feed" data-topcat="all" aria-current="page">ARCHIVE D__</a></li>
-      <li><a href="#feed" data-topcat="issue"><span class="sq" aria-hidden="true"></span>ISSUE D__</a></li>
+      <li><a href="#feed" data-channel="ARCHIVE D__" aria-current="page">ARCHIVE D__</a></li>
+      <li><a href="#feed" data-channel="ISSUE D__"><span class="sq" aria-hidden="true"></span>ISSUE D__</a></li>
     </ul>
     <div class="topbar-meta">
       <span class="date">MON · 14 DEC 2026</span>
@@ -738,21 +738,23 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     }
   ];
 
-  var CATS = [
+  var ARCHIVE_CATS = [
     {id:"all", label:"All"},
     {id:"brand-lens", label:"Brand Lens"},
     {id:"design-lab", label:"Design Lab"},
     {id:"design-radar", label:"Design Radar"},
     {id:"frame-by-frame", label:"Frame by Frame"},
-    {id:"pet-insight", label:"Pet Insight"},
-    {id:"issue", label:"Issue D__"}
+    {id:"pet-insight", label:"Pet Insight"}
+  ];
+  var ISSUE_CATS = [
+    {id:"all", label:"All"}
   ];
 
   POSTS.forEach(function(p){
     p.hay = (p.title+" "+p.dek+" "+p.s+" "+p.no+" "+p.tags.join(" ")+" "+p.channel).toLowerCase().replace(/\s+/g,"");
   });
 
-  var state = {cat:"all", q:"", view:"grid"};
+  var state = {channel:"ARCHIVE D__", cat:"all", q:"", view:"grid"};
   var $ = function(id){ return document.getElementById(id); };
   var reader = $("reader"), rScroll = $("r-scroll"), lastFocus = null;
 
@@ -814,9 +816,13 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       + '</div></article>';
   }
 
+  function channelPosts(){
+    return POSTS.filter(function(p){ return p.channel === state.channel; });
+  }
+
   function filtered(){
     var term = norm(state.q);
-    return POSTS.filter(function(p){
+    return channelPosts().filter(function(p){
       var okCat = state.cat === "all" || p.cat === state.cat;
       var okTerm = !term || p.hay.indexOf(term) > -1;
       return okCat && okTerm;
@@ -825,20 +831,23 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 
   function buildFilters(){
     var ul = $("filters");
-    ul.innerHTML = CATS.map(function(c){
-      var n = c.id === "all" ? POSTS.length : POSTS.filter(function(p){ return p.cat === c.id; }).length;
+    var base = channelPosts();
+    var cats = state.channel === "ISSUE D__" ? ISSUE_CATS : ARCHIVE_CATS;
+    ul.innerHTML = cats.map(function(c){
+      var n = c.id === "all" ? base.length : base.filter(function(p){ return p.cat === c.id; }).length;
       return '<li><button class="chip" type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===state.cat)+'">'
         + c.label + '<b>'+n+'</b></button></li>';
     }).join("");
   }
 
   function render(){
+    var base = channelPosts();
     var list = filtered();
     var leadEl = $("tier-lead"), featSec = $("sec-feature"), streamSec = $("sec-stream");
     var featEl = $("tier-feature"), streamEl = $("tier-stream"), empty = $("empty");
 
     $("count").textContent = list.length;
-    $("total-count").textContent = POSTS.length;
+    $("total-count").textContent = base.length;
 
     if(!list.length){
       leadEl.innerHTML = ""; featEl.innerHTML = ""; streamEl.innerHTML = "";
@@ -877,8 +886,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 
   function syncTopTabs(){
     Array.prototype.forEach.call(document.querySelectorAll("#top-tabs a"), function(a){
-      var isIssue = state.cat === "issue";
-      var active = isIssue ? a.getAttribute("data-topcat") === "issue" : a.getAttribute("data-topcat") === "all";
+      var active = a.getAttribute("data-channel") === state.channel;
       if(active) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
@@ -893,23 +901,20 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(x){
       x.setAttribute("aria-pressed", String(x === b));
     });
-    syncTopTabs();
     render();
   });
 
   $("top-tabs").addEventListener("click", function(e){
-    var a = e.target.closest("a[data-topcat]");
+    var a = e.target.closest("a[data-channel]");
     if(!a) return;
     e.preventDefault();
-    var cat = a.getAttribute("data-topcat");
-    state.cat = cat;
-    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(x){
-      x.setAttribute("aria-pressed", String(x.getAttribute("data-cat") === cat));
-    });
+    state.channel = a.getAttribute("data-channel");
+    state.cat = "all";
+    state.q = "";
+    $("q").value = "";
     syncTopTabs();
+    buildFilters();
     render();
-    var tb = document.querySelector(".toolbar");
-    if(tb) tb.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   /* ── search ─────────────────────────────────────────── */
