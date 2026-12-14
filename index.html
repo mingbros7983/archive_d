@@ -11,7 +11,8 @@
 <meta property="og:site_name" content="ARCHIVE D__">
 <meta property="og:title" content="ARCHIVE D__ — 브랜드·패키지·이슈를 기록하는 독립 아카이브">
 <meta property="og:description" content="브랜드의 의도와 패키지 디테일, 지금 주목받는 이슈를 디자이너의 시선으로 기록합니다.">
-<meta property="og:image" content="assets/archive-banner-final.png">
+<meta property="og:url" content="https://mingbros7983.github.io/archive_d/">
+<meta property="og:image" content="https://mingbros7983.github.io/archive_d/assets/archive-banner-final.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/archive-icon-512.png">
 <link rel="apple-touch-icon" href="assets/archive-icon-512.png">
@@ -441,7 +442,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   <div class="tb-in">
     <ul class="filters" id="filters" role="group" aria-label="카테고리 필터"></ul>
     <div class="tb-tools">
-      <p class="tb-count" aria-live="polite"><b id="count">10</b> / 10 posts</p>
+      <p class="tb-count" aria-live="polite"><b id="count">11</b> / <span id="total-count">11</span> posts</p>
       <div class="search">
         <label class="sr-only" for="q">글 검색</label>
         <input id="q" type="search" placeholder="제목·태그 검색" autocomplete="off">
@@ -821,6 +822,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     var featEl = $("tier-feature"), streamEl = $("tier-stream"), empty = $("empty");
 
     $("count").textContent = list.length;
+    $("total-count").textContent = POSTS.length;
 
     if(!list.length){
       leadEl.innerHTML = ""; featEl.innerHTML = ""; streamEl.innerHTML = "";
