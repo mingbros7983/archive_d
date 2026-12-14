@@ -212,8 +212,10 @@ html[data-ch="issue"] .mast-kicker .sq{background:var(--signal)}
 .ch-head .ln{flex:1;height:1px;background:var(--line);transform:translateY(-3px)}
 .ch-head .meta{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-4)}
 .ch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0;border-bottom:1px solid var(--line);padding-bottom:clamp(26px,3vw,40px)}
-.ch-grid[data-n="1"]{grid-template-columns:minmax(0,1fr);max-width:620px}
-.ch-grid[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:721px){
+  .ch-grid[data-n="1"]{grid-template-columns:minmax(0,1fr);max-width:620px}
+  .ch-grid[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .ch{padding-right:var(--gut);display:flex;flex-direction:column;text-decoration:none;min-width:0}
 .ch + .ch{padding-right:0;padding-left:var(--gut);border-left:1px solid var(--line)}
 .ch-mark{height:22px;width:auto;max-width:100%;object-fit:contain;object-position:left center;margin:2px 0 16px}
