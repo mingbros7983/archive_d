@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="ko" data-wide data-view="grid">
+<html lang="ko" data-wide data-view="grid" data-ch="archive">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F4F2ED">
-<title>ARCHIVE D__ — 브랜드·패키지·이슈를 기록하는 독립 아카이브</title>
-<meta name="description" content="브랜드의 의도와 패키지 디테일, 지금 주목받는 이슈를 디자이너의 시선으로 기록하는 독립 아카이브. 티스토리 ARCHIVE D__ · ISSUE D__에 발행한 글을 한 곳에서 읽습니다.">
+<title>ARCHIVE D__ — 브랜드·패키지·디자인을 기록하는 독립 아카이브</title>
+<meta name="description" content="브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록하는 독립 아카이브. 티스토리 ARCHIVE D__에 발행한 글을 한 곳에서 읽습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARCHIVE D__">
-<meta property="og:title" content="ARCHIVE D__ — 브랜드·패키지·이슈를 기록하는 독립 아카이브">
-<meta property="og:description" content="브랜드의 의도와 패키지 디테일, 지금 주목받는 이슈를 디자이너의 시선으로 기록합니다.">
+<meta property="og:title" content="ARCHIVE D__ — 브랜드·패키지·디자인을 기록하는 독립 아카이브">
+<meta property="og:description" content="브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록합니다.">
 <meta property="og:url" content="https://mingbros7983.github.io/archive_d/">
 <meta property="og:image" content="https://mingbros7983.github.io/archive_d/assets/archive-banner-final.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/archive-icon-512.png">
+<link rel="icon" id="favicon" href="assets/archive-icon-512.png">
 <link rel="apple-touch-icon" href="assets/archive-icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +84,7 @@ a{color:inherit}
 .masthead{max-width:var(--maxw);margin:0 auto;padding:clamp(22px,3vw,38px) var(--pad) clamp(22px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,4vw,72px);align-items:start}
 .mast-kicker{margin:0 0 clamp(14px,1.6vw,22px);display:flex;align-items:center;gap:10px}
 .mast-kicker .sq{width:5px;height:5px;background:var(--ink);display:inline-block}
+html[data-ch="issue"] .mast-kicker .sq{background:var(--signal)}
 .lockup{height:clamp(44px,5.4vw,76px);width:auto;max-width:100%}
 .mast-pic{display:block;margin:0;line-height:0}
 .mast-sub{margin:clamp(16px,1.8vw,24px) 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px}
@@ -211,6 +212,8 @@ a{color:inherit}
 .ch-head .ln{flex:1;height:1px;background:var(--line);transform:translateY(-3px)}
 .ch-head .meta{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-4)}
 .ch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0;border-bottom:1px solid var(--line);padding-bottom:clamp(26px,3vw,40px)}
+.ch-grid[data-n="1"]{grid-template-columns:minmax(0,1fr);max-width:620px}
+.ch-grid[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ch{padding-right:var(--gut);display:flex;flex-direction:column;text-decoration:none;min-width:0}
 .ch + .ch{padding-right:0;padding-left:var(--gut);border-left:1px solid var(--line)}
 .ch-mark{height:22px;width:auto;max-width:100%;object-fit:contain;object-position:left center;margin:2px 0 16px}
@@ -396,44 +399,35 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 <div class="topbar" id="top">
   <div class="topbar-in">
     <ul class="tabs" id="top-tabs">
-      <li><a href="#feed" data-channel="ARCHIVE D__" aria-current="page">ARCHIVE D__</a></li>
-      <li><a href="#feed" data-channel="ISSUE D__"><span class="sq" aria-hidden="true"></span>ISSUE D__</a></li>
+      <li><a href="#feed" data-channel="archive" aria-current="page">ARCHIVE D__</a></li>
+      <li><a href="#feed" data-channel="issue"><span class="sq" aria-hidden="true"></span>ISSUE D__</a></li>
     </ul>
     <div class="topbar-meta">
       <span class="date">MON · 14 DEC 2026</span>
       <span class="vol">VOL. 01 — NO. 12</span>
-      <ul class="chan" aria-label="발행 채널">
-        <li><a href="https://mks7983.tistory.com" target="_blank" rel="noopener">Tistory</a></li>
-        <li><a href="https://blog.naver.com/mks7983" target="_blank" rel="noopener">Naver</a></li>
-        <li><a href="https://mks7983.tistory.com/rss" target="_blank" rel="noopener">RSS</a></li>
-      </ul>
+      <ul class="chan" id="top-chan" aria-label="발행 채널"></ul>
     </div>
   </div>
 </div>
 
 <!-- ═══════ masthead ═══════ -->
 <header class="masthead">
-  <h1 class="sr-only">ARCHIVE D__ — 브랜드·패키지·이슈를 기록하는 독립 디자인 아카이브</h1>
+  <h1 class="sr-only" id="mast-h1">ARCHIVE D__ — 브랜드·패키지·디자인을 기록하는 독립 디자인 아카이브</h1>
   <div class="mast-left">
-    <p class="mast-kicker lbl"><span class="sq" aria-hidden="true"></span>Independent design archive — Seoul</p>
+    <p class="mast-kicker lbl"><span class="sq" aria-hidden="true"></span><span id="mast-kicker">Independent design archive — Seoul</span></p>
     <picture class="mast-pic">
-      <source media="(max-width:1279px)" srcset="assets/archive-wordmark.png">
-      <img class="lockup" src="assets/archive-lockup.png" alt="ARCHIVE D__" width="862" height="208" decoding="async">
+      <source id="mast-src" media="(max-width:1279px)" srcset="assets/archive-wordmark.png">
+      <img class="lockup" id="mast-lockup" src="assets/archive-lockup.png" alt="ARCHIVE D__" width="862" height="208" decoding="async">
     </picture>
     <div class="mast-sub">
-      <p>브랜드의 의도와 패키지 디테일, 지금 주목받는 이슈를 기록합니다.</p>
+      <p id="mast-tagline">브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록합니다.</p>
       <i aria-hidden="true"></i>
-      <span>Design · Packaging · Culture — Seoul</span>
+      <span id="mast-metaline">Design · Packaging · Culture — Seoul</span>
     </div>
   </div>
   <div class="mast-side">
-    <p class="mast-lede">디자이너의 시선으로 브랜드와 포장, 제품의 구조를 읽고, 오늘 사람들이 검색한 이슈를 확인된 사실로 정리하는 독립 아카이브입니다. 모든 글은 티스토리에 발행된 원문을 모아 보여줍니다.</p>
-    <ul class="meta-rows">
-      <li><span class="k">Format</span><span class="v">Independent archive</span></li>
-      <li><span class="k">Channels</span><span class="v">ARCHIVE D__ · ISSUE D__</span></li>
-      <li><span class="k">Updated</span><span class="v">2026.12.14 — 17:20</span></li>
-      <li><span class="k">Edition</span><span class="v">Vol. 01 / No. 12</span></li>
-    </ul>
+    <p class="mast-lede" id="mast-lede">디자이너의 시선으로 브랜드와 포장, 제품의 구조를 읽는 독립 아카이브입니다. 티스토리 ARCHIVE D__에 발행한 글을 모아 보여줍니다.</p>
+    <ul class="meta-rows" id="mast-rows"></ul>
   </div>
 </header>
 
@@ -483,27 +477,8 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 
 <!-- ═══════ channels ═══════ -->
 <section class="channels" id="channels" aria-label="발행 채널">
-  <div class="ch-head"><span class="no">04</span><span class="tt">Channels</span><span class="ln" aria-hidden="true"></span><span class="meta">3 destinations</span></div>
-  <div class="ch-grid">
-    <a class="ch" href="https://mks7983.tistory.com" target="_blank" rel="noopener">
-      <img class="ch-mark" src="assets/archive-wordmark.png" alt="ARCHIVE D__" width="862" height="100" decoding="async">
-      <p class="ch-host">mks7983.tistory.com</p>
-      <p class="ch-desc">브랜드·패키지·디자인을 디자이너의 시선으로 읽는 아카이브. 이 사이트의 원문 채널입니다.</p>
-      <span class="go">채널 열기 <svg width="12" height="9" viewBox="0 0 12 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 4.5h9.5M7 1l3.5 3.5L7 8"/></svg></span>
-    </a>
-    <a class="ch" href="https://issue-pick-now.tistory.com" target="_blank" rel="noopener">
-      <img class="ch-mark" src="assets/issue-wordmark.png" alt="ISSUE D__" width="778" height="125" decoding="async">
-      <p class="ch-host">issue-pick-now.tistory.com</p>
-      <p class="ch-desc">오늘 사람들이 검색한 것만 골라, 확인된 사실로 정리하는 이슈 매거진.</p>
-      <span class="go">채널 열기 <svg width="12" height="9" viewBox="0 0 12 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 4.5h9.5M7 1l3.5 3.5L7 8"/></svg></span>
-    </a>
-    <a class="ch" href="https://blog.naver.com/mks7983" target="_blank" rel="noopener">
-      <img class="ch-mark" src="assets/archive-wordmark.png" alt="ARCHIVE D__" width="862" height="100" decoding="async">
-      <p class="ch-host">blog.naver.com/mks7983</p>
-      <p class="ch-desc">같은 글을 1인칭 구어체로 다시 쓴 네이버 블로그. 사진과 함께 읽습니다.</p>
-      <span class="go">채널 열기 <svg width="12" height="9" viewBox="0 0 12 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 4.5h9.5M7 1l3.5 3.5L7 8"/></svg></span>
-    </a>
-  </div>
+  <div class="ch-head"><span class="no">04</span><span class="tt" id="ch-tt">Archive channels</span><span class="ln" aria-hidden="true"></span><span class="meta" id="ch-meta">2 destinations</span></div>
+  <div class="ch-grid" id="ch-grid" data-n="2"></div>
 </section>
 
 <!-- ═══════ footer ═══════ -->
@@ -511,10 +486,10 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   <div class="footer-in">
     <div>
       <div class="f-mark">
-        <img class="f-icon" src="assets/archive-icon-512.png" alt="ARCHIVE D__ 심볼" width="512" height="512" decoding="async">
-        <p>Archive D__<br>Est. 2026 — Seoul</p>
+        <img class="f-icon" id="f-icon" src="assets/archive-icon-512.png" alt="ARCHIVE D__ 심볼" width="512" height="512" decoding="async">
+        <p id="f-mark-text">Archive D__<br>Est. 2026 — Seoul</p>
       </div>
-      <p class="f-note">브랜드의 의도와 패키지 디테일, 지금 주목받는 이슈를 기록하는 독립 아카이브입니다. 이 페이지는 <b>2026.12.14</b>에 만든 리뉴얼 시안이고, 글은 티스토리 <b>ARCHIVE D__</b>·<b>ISSUE D__</b>에 실제로 발행된 것입니다.</p>
+      <p class="f-note" id="f-note">브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록하는 독립 아카이브입니다. 이 페이지는 <b>2026.12.14</b>에 만든 리뉴얼 시안이고, 글은 티스토리 <b>ARCHIVE D__</b>에 실제로 발행된 것입니다.</p>
     </div>
     <div class="f-sub">
       <p class="lbl">Newsletter</p>
@@ -528,9 +503,9 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 ARCHIVE D__</span>
-    <span class="mid">Vol. 01 — 2026.12.14 · Prototype v0.2</span>
-    <span><a href="https://mks7983.tistory.com/rss" target="_blank" rel="noopener">RSS ↗</a> &nbsp;·&nbsp; <a href="#top">Top ↑</a></span>
+    <span id="f-copy">© 2026 ARCHIVE D__</span>
+    <span class="mid">Vol. 01 — 2026.12.14 · Prototype v0.3</span>
+    <span><a id="f-rss" href="https://mks7983.tistory.com/rss" target="_blank" rel="noopener">RSS ↗</a> &nbsp;·&nbsp; <a href="#top">Top ↑</a></span>
   </div>
 </footer>
 
@@ -558,7 +533,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   /* ── 글 데이터 (전부 실제 발행 글) ───────────────────── */
   var POSTS = [
     {
-      id:"p11", cat:"issue", s:"Issue D__ · 생활·금융·정책", no:"", date:"2026.12.14", iso:"2026-12-14", read:"15분",
+      id:"p11", cat:"issue", icat:"life", s:"Issue D__ · 생활·금융·정책", no:"", date:"2026.12.14", iso:"2026-12-14", read:"15분",
       channel:"ISSUE D__", url:"https://issue-pick-now.tistory.com/22",
       img:"assets/nps-26x.jpg", alt:"서울 시내 국민연금공단 지사 건물 전경", w:860, h:494, pos:"",
       title:"국민연금 26배, 203만원 내고 5400만원 — 내 연금은?",
@@ -619,7 +594,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       tags:["#프라이탁","#방수포","#리사이클","#브랜드설계","#스위스디자인"]
     },
     {
-      id:"p3", cat:"issue", s:"Issue D__ · 생활·금융·정책", no:"", date:"2026.12.14", iso:"2026-12-14", read:"13분",
+      id:"p3", cat:"issue", icat:"life", s:"Issue D__ · 생활·금융·정책", no:"", date:"2026.12.14", iso:"2026-12-14", read:"13분",
       channel:"ISSUE D__", url:"https://issue-pick-now.tistory.com/21",
       img:"assets/gold.jpg", alt:"금은방 진열장 안의 골드바와 금 목걸이", w:800, h:533, pos:"",
       title:"금 한돈 58만원, 101만원에서 42% 빠졌다 — 지금 팔까",
@@ -709,7 +684,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       tags:["#프로덕션디자인","#세트디자인","#간판","#시대고증","#넷플릭스"]
     },
     {
-      id:"p9", cat:"issue", s:"Issue D__ · 실시간 이슈", no:"", date:"2026.12.13", iso:"2026-12-13", read:"15분",
+      id:"p9", cat:"issue", icat:"realtime", s:"Issue D__ · 실시간 이슈", no:"", date:"2026.12.13", iso:"2026-12-13", read:"15분",
       channel:"ISSUE D__", url:"https://issue-pick-now.tistory.com/17",
       img:"assets/wedding.jpg", alt:"제작발표회에서 손을 흔드는 배우 차정원", w:1100, h:783, pos:"",
       title:"하정우·차정원, 13일 신라호텔에서 결혼",
@@ -723,7 +698,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       tags:["#하정우","#차정원","#신라호텔","#결혼식"]
     },
     {
-      id:"p10", cat:"issue", s:"Issue D__ · 스포츠·컬처", no:"", date:"2026.12.13", iso:"2026-12-13", read:"13분",
+      id:"p10", cat:"issue", icat:"sports", s:"Issue D__ · 스포츠·컬처", no:"", date:"2026.12.13", iso:"2026-12-13", read:"13분",
       channel:"ISSUE D__", url:"https://issue-pick-now.tistory.com/20",
       img:"assets/badminton.jpg", alt:"시상대에서 트로피를 든 서승재·김원호", w:1200, h:800, pos:"",
       title:"서승재·김원호 2연패, 결승 21-8 압도",
@@ -747,14 +722,67 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     {id:"pet-insight", label:"Pet Insight"}
   ];
   var ISSUE_CATS = [
-    {id:"all", label:"All"}
+    {id:"all", label:"All"},
+    {id:"realtime", label:"실시간 이슈"},
+    {id:"life", label:"생활·금융·정책"},
+    {id:"mobility", label:"모빌리티·테크"},
+    {id:"sports", label:"스포츠·컬처"}
   ];
+
+  /* ── 채널 설정 — 두 채널은 로고·문구·메뉴·목록·링크가 서로 섞이지 않게 따로 둔다 ── */
+  var CHANNELS = {
+    archive: {
+      name:"ARCHIVE D__",
+      docTitle:"ARCHIVE D__ — 브랜드·패키지·디자인을 기록하는 독립 아카이브",
+      h1:"ARCHIVE D__ — 브랜드·패키지·디자인을 기록하는 독립 디자인 아카이브",
+      kicker:"Independent design archive — Seoul",
+      tagline:"브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록합니다.",
+      metaline:"Design · Packaging · Culture — Seoul",
+      lede:"디자이너의 시선으로 브랜드와 포장, 제품의 구조를 읽는 독립 아카이브입니다. 티스토리 ARCHIVE D__에 발행한 글을 모아 보여줍니다.",
+      rows:[["Format","Brand · packaging archive"],["Sections","5 categories"],["Updated","2026.12.14 — 18:40"],["Edition","Vol. 01 / No. 12"]],
+      lockup:{src:"assets/archive-lockup.png", w:862, h:208},
+      wordmark:{src:"assets/archive-wordmark.png"},
+      icon:"assets/archive-icon-512.png",
+      chanTitle:"Archive channels",
+      searchHint:"제목·태그 검색",
+      rss:"https://mks7983.tistory.com/rss",
+      top:[["Tistory","https://mks7983.tistory.com"],["Naver","https://blog.naver.com/mks7983"],["RSS","https://mks7983.tistory.com/rss"]],
+      dests:[
+        {logo:"assets/archive-wordmark.png", alt:"ARCHIVE D__", host:"mks7983.tistory.com", desc:"브랜드·패키지·디자인을 디자이너의 시선으로 읽는 아카이브. 이 사이트의 원문 채널입니다.", href:"https://mks7983.tistory.com"},
+        {logo:"assets/archive-wordmark.png", alt:"ARCHIVE D__", host:"blog.naver.com/mks7983", desc:"같은 글을 1인칭 구어체로 다시 쓴 네이버 블로그. 사진과 함께 읽습니다.", href:"https://blog.naver.com/mks7983"}
+      ],
+      note:"브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록하는 독립 아카이브입니다. 이 페이지는 <b>2026.12.14</b>에 만든 리뉴얼 시안이고, 글은 티스토리 <b>ARCHIVE D__</b>에 실제로 발행된 것입니다.",
+      mark:"Archive D__"
+    },
+    issue: {
+      name:"ISSUE D__",
+      docTitle:"ISSUE D__ — 오늘 사람들이 검색한 이슈, 확인된 사실로",
+      h1:"ISSUE D__ — 오늘 사람들이 검색한 이슈를 확인된 사실로 정리하는 이슈 매거진",
+      kicker:"Daily issue magazine — Seoul",
+      tagline:"오늘 사람들이 검색한 이슈를 확인된 사실로 정리합니다.",
+      metaline:"Money · Mobility · Culture — Seoul",
+      lede:"오늘 사람들이 검색한 것만 골라, 보도와 공식 발표로 확인된 사실만 정리하는 이슈 매거진입니다. 티스토리 ISSUE D__에 발행한 글을 모아 보여줍니다.",
+      rows:[["Format","Daily issue magazine"],["Sections","4 categories"],["Updated","2026.12.14 — 18:40"],["Edition","Vol. 01 / No. 12"]],
+      lockup:{src:"assets/issue-lockup.png", w:779, h:245},
+      wordmark:{src:"assets/issue-wordmark.png"},
+      icon:"assets/issue-icon-512.png",
+      chanTitle:"Issue channels",
+      searchHint:"이슈·키워드 검색",
+      rss:"https://issue-pick-now.tistory.com/rss",
+      top:[["Tistory","https://issue-pick-now.tistory.com"],["RSS","https://issue-pick-now.tistory.com/rss"]],
+      dests:[
+        {logo:"assets/issue-wordmark.png", alt:"ISSUE D__", host:"issue-pick-now.tistory.com", desc:"오늘 사람들이 검색한 것만 골라, 확인된 사실로 정리하는 이슈 매거진. 이 사이트의 원문 채널입니다.", href:"https://issue-pick-now.tistory.com"}
+      ],
+      note:"오늘 사람들이 검색한 이슈를 보도와 공식 발표로 확인해 정리하는 매거진입니다. 이 페이지는 <b>2026.12.14</b>에 만든 리뉴얼 시안이고, 글은 티스토리 <b>ISSUE D__</b>에 실제로 발행된 것입니다.",
+      mark:"Issue D__"
+    }
+  };
 
   POSTS.forEach(function(p){
     p.hay = (p.title+" "+p.dek+" "+p.s+" "+p.no+" "+p.tags.join(" ")+" "+p.channel).toLowerCase().replace(/\s+/g,"");
   });
 
-  var state = {channel:"ARCHIVE D__", cat:"all", q:"", view:"grid"};
+  var state = {channel:"archive", cat:"all", q:"", view:"grid"};
   var $ = function(id){ return document.getElementById(id); };
   var reader = $("reader"), rScroll = $("r-scroll"), lastFocus = null;
 
@@ -817,13 +845,17 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   }
 
   function channelPosts(){
-    return POSTS.filter(function(p){ return p.channel === state.channel; });
+    return POSTS.filter(function(p){ return p.channel === CHANNELS[state.channel].name; });
+  }
+
+  function catOf(p){
+    return state.channel === "issue" ? p.icat : p.cat;
   }
 
   function filtered(){
     var term = norm(state.q);
     return channelPosts().filter(function(p){
-      var okCat = state.cat === "all" || p.cat === state.cat;
+      var okCat = state.cat === "all" || catOf(p) === state.cat;
       var okTerm = !term || p.hay.indexOf(term) > -1;
       return okCat && okTerm;
     });
@@ -832,9 +864,10 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   function buildFilters(){
     var ul = $("filters");
     var base = channelPosts();
-    var cats = state.channel === "ISSUE D__" ? ISSUE_CATS : ARCHIVE_CATS;
+    var cats = state.channel === "issue" ? ISSUE_CATS : ARCHIVE_CATS;
     ul.innerHTML = cats.map(function(c){
-      var n = c.id === "all" ? base.length : base.filter(function(p){ return p.cat === c.id; }).length;
+      var n = c.id === "all" ? base.length : base.filter(function(p){ return catOf(p) === c.id; }).length;
+      if(c.id !== "all" && !n) return "";
       return '<li><button class="chip" type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===state.cat)+'">'
         + c.label + '<b>'+n+'</b></button></li>';
     }).join("");
@@ -884,15 +917,68 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     }
   }
 
-  function syncTopTabs(){
+  /* ── 채널 전체 적용: 로고·타이틀·설명·메타·발행처·푸터를 고른 채널 것으로 바꿈 ── */
+  function applyChannel(){
+    var c = CHANNELS[state.channel];
+    document.documentElement.setAttribute("data-ch", state.channel);
+    document.title = c.docTitle;
+    var mdesc = document.querySelector('meta[name="description"]');
+    if(mdesc) mdesc.setAttribute("content", c.lede);
+
+    $("mast-h1").textContent = c.h1;
+    $("mast-kicker").textContent = c.kicker;
+    $("mast-tagline").textContent = c.tagline;
+    $("mast-metaline").textContent = c.metaline;
+    $("mast-lede").textContent = c.lede;
+
+    var img = $("mast-lockup");
+    img.src = c.lockup.src; img.width = c.lockup.w; img.height = c.lockup.h; img.alt = c.name;
+    $("mast-src").srcset = c.wordmark.src;
+    $("favicon").href = c.icon;
+
+    $("mast-rows").innerHTML = c.rows.map(function(r){
+      return '<li><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></li>';
+    }).join("");
+
+    $("top-chan").innerHTML = c.top.map(function(t){
+      return '<li><a href="'+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a></li>';
+    }).join("");
+
+    $("q").placeholder = c.searchHint;
+
+    $("ch-tt").textContent = c.chanTitle;
+    $("ch-meta").textContent = c.dests.length + (c.dests.length > 1 ? " destinations" : " destination");
+    var grid = $("ch-grid");
+    grid.setAttribute("data-n", String(c.dests.length));
+    grid.innerHTML = c.dests.map(function(x){
+      return '<a class="ch" href="'+x.href+'" target="_blank" rel="noopener">'
+        + '<img class="ch-mark" src="'+x.logo+'" alt="'+x.alt+'" decoding="async">'
+        + '<p class="ch-host">'+x.host+'</p>'
+        + '<p class="ch-desc">'+x.desc+'</p>'
+        + '<span class="go">채널 열기 '+ARROW+'</span></a>';
+    }).join("");
+
+    $("f-icon").src = c.icon;
+    $("f-icon").alt = c.name + " 심볼";
+    $("f-mark-text").innerHTML = c.mark + '<br>Est. 2026 — Seoul';
+    $("f-note").innerHTML = c.note;
+    $("f-copy").textContent = "© 2026 " + c.name;
+    $("f-rss").href = c.rss;
+
     Array.prototype.forEach.call(document.querySelectorAll("#top-tabs a"), function(a){
-      var active = a.getAttribute("data-channel") === state.channel;
-      if(active) a.setAttribute("aria-current", "page");
+      if(a.getAttribute("data-channel") === state.channel) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
   }
 
-  /* ── filters ────────────────────────────────────────── */
+  /* ── channel init & switch ───────────────────────────── */
+  (function initChannel(){
+    var h = (location.hash || "").replace("#", "");
+    if(h === "issue" || h === "archive") state.channel = h;
+    else if(/[?&]ch=issue/.test(location.search)) state.channel = "issue";
+  })();
+
+  applyChannel();
   buildFilters();
   $("filters").addEventListener("click", function(e){
     var b = e.target.closest(".chip");
@@ -908,13 +994,17 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     var a = e.target.closest("a[data-channel]");
     if(!a) return;
     e.preventDefault();
-    state.channel = a.getAttribute("data-channel");
+    var next = a.getAttribute("data-channel");
+    if(next === state.channel) return;
+    state.channel = next;
     state.cat = "all";
     state.q = "";
     $("q").value = "";
-    syncTopTabs();
+    try{ history.replaceState(null, "", state.channel === "issue" ? "#issue" : "#archive"); }catch(err){}
+    applyChannel();
     buildFilters();
     render();
+    window.scrollTo({top:0, behavior:"smooth"});
   });
 
   /* ── search ─────────────────────────────────────────── */
