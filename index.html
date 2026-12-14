@@ -395,9 +395,9 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 <!-- ═══════ top bar ═══════ -->
 <div class="topbar" id="top">
   <div class="topbar-in">
-    <ul class="tabs">
-      <li><a href="#feed" aria-current="page">ARCHIVE D__</a></li>
-      <li><a href="https://issue-pick-now.tistory.com" target="_blank" rel="noopener"><span class="sq" aria-hidden="true"></span>ISSUE D__<span class="ext" aria-hidden="true">↗</span></a></li>
+    <ul class="tabs" id="top-tabs">
+      <li><a href="#feed" data-topcat="all" aria-current="page">ARCHIVE D__</a></li>
+      <li><a href="#feed" data-topcat="issue"><span class="sq" aria-hidden="true"></span>ISSUE D__</a></li>
     </ul>
     <div class="topbar-meta">
       <span class="date">MON · 14 DEC 2026</span>
@@ -875,6 +875,15 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     }
   }
 
+  function syncTopTabs(){
+    Array.prototype.forEach.call(document.querySelectorAll("#top-tabs a"), function(a){
+      var isIssue = state.cat === "issue";
+      var active = isIssue ? a.getAttribute("data-topcat") === "issue" : a.getAttribute("data-topcat") === "all";
+      if(active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
   /* ── filters ────────────────────────────────────────── */
   buildFilters();
   $("filters").addEventListener("click", function(e){
@@ -884,7 +893,23 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(x){
       x.setAttribute("aria-pressed", String(x === b));
     });
+    syncTopTabs();
     render();
+  });
+
+  $("top-tabs").addEventListener("click", function(e){
+    var a = e.target.closest("a[data-topcat]");
+    if(!a) return;
+    e.preventDefault();
+    var cat = a.getAttribute("data-topcat");
+    state.cat = cat;
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(x){
+      x.setAttribute("aria-pressed", String(x.getAttribute("data-cat") === cat));
+    });
+    syncTopTabs();
+    render();
+    var tb = document.querySelector(".toolbar");
+    if(tb) tb.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   /* ── search ─────────────────────────────────────────── */
