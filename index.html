@@ -405,8 +405,8 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       <li><a href="#feed" data-channel="issue"><span class="sq" aria-hidden="true"></span>ISSUE D__</a></li>
     </ul>
     <div class="topbar-meta">
-      <span class="date">MON · 14 DEC 2026</span>
-      <span class="vol">VOL. 01 — NO. 12</span>
+      <span class="date">TUE · 15 DEC 2026</span>
+      <span class="vol">VOL. 01 — NO. 53</span>
       <ul class="chan" id="top-chan" aria-label="발행 채널"></ul>
     </div>
   </div>
@@ -438,7 +438,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   <div class="tb-in">
     <ul class="filters" id="filters" role="group" aria-label="카테고리 필터"></ul>
     <div class="tb-tools">
-      <p class="tb-count" aria-live="polite"><b id="count">30</b> / <span id="total-count">30</span> posts</p>
+      <p class="tb-count" aria-live="polite"><b id="count">31</b> / <span id="total-count">31</span> posts</p>
       <div class="search">
         <label class="sr-only" for="q">글 검색</label>
         <input id="q" type="search" placeholder="제목·태그 검색" autocomplete="off">
@@ -466,7 +466,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   </section>
 
   <section class="tier" id="sec-stream" hidden>
-    <div class="shead"><span class="no">03</span><span class="tt">The Stream</span><span class="ln" aria-hidden="true"></span><span class="meta" id="stream-count">27 posts</span></div>
+    <div class="shead"><span class="no">03</span><span class="tt">The Stream</span><span class="ln" aria-hidden="true"></span><span class="meta" id="stream-count">28 posts</span></div>
     <div class="stream" id="tier-stream"></div>
   </section>
 
@@ -534,6 +534,36 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 
   /* ── 글 데이터 (전부 실제 발행 글) ───────────────────── */
   var POSTS = [
+    {
+      id:"p50", cat:"issue", icat:"sports", s:"Issue D__ · 스포츠·컬처", no:"", date:"2026.12.15", iso:"2026-12-15", read:"14분", channel:"ISSUE D__", url:"https://issue-pick-now.tistory.com/25",
+      img:"assets/posts/i25.jpg", alt:"KIA 타이거즈 유니폼을 입고 연봉 계약서에 서명하는 김도영", w:960, h:664, pos:"50% 40%",
+      title:"김도영 연봉 8억 신기록, KIA 일주일 252억 — 8명 계약 총정리",
+      dek:"김도영이 12월 13일 연봉 8억원에 사인했습니다. 같은 주 KIA는 8명과 계약하며 약 252억원을 약속했고, 그 안에서 네일은 20만 달러를 스스로 깎았습니다. 계약별 조건과 숫자의 함정을 정리했습니다.",
+      lead:"김도영이 연봉 8억원에 사인했다. 12월 13일 KIA 타이거즈가 발표한 2027시즌 연봉으로, 올해 2억 5,000만원에서 5억 5,000만원(220%) 오른 KBO리그 6년 차 최고액이다.",
+      orig:"김도영 연봉 8억 신기록, KIA 일주일 252억 — 8명 계약 총정리",
+      body:[
+        "그리고 같은 주에 KIA는 선수 여덟 명과 계약하며 약 252억원을 약속했다. 12월 7일부터 13일까지, 꼬박 엿새 동안 벌어진 일이다.",
+        "김도영의 연봉은 2022년 3,000만원에서 2027년 8억원까지 여섯 번 바뀌었다. 부상으로 반 토막 났던 2026년 2억 5,000만원에서 1년 만에 3.2배를 끌어올렸다.",
+        "가장 많은 의문이 붙는 계약은 홍창기다. 올 시즌 타율 0.239였던 선수에게 4년 100억원을 안겼다. KIA가 산 것은 올해의 타율이 아니라 통산 출루율 0.421이다.",
+        "외국인 3명은 합계 460만 달러로 상한에 정확히 맞췄다. 183이닝 13승을 던진 네일이 20만 달러를 깎아, 올러와 카스트로의 인상분을 만들었다."
+      ],
+      tags:["#김도영", "#김도영연봉", "#KIA타이거즈", "#홍창기", "#프로야구FA"]
+    },
+    {
+      id:"p51", cat:"issue", icat:"realtime", s:"Issue D__ · 실시간 이슈", no:"", date:"2026.12.15", iso:"2026-12-15", read:"11분", channel:"ISSUE D__", url:"https://issue-pick-now.tistory.com/24",
+      img:"assets/posts/i24.jpg", alt:"초록 커튼 앞 소파에 앉아 카메라를 바라보는 데이브레이크 이원석", w:960, h:640, pos:"50% 35%",
+      title:"이원석 이혼 후 \"숨 안 쉬어져\" 고백 — 5대 장손과 94명 대가족",
+      dek:"데이브레이크 이원석이 12월 13일 SBS '미운 우리 새끼' 523회에서 5년 전 이혼 뒤의 심경을 처음으로 길게 털어놨습니다. 2011년 결혼·2021년 이혼, 94명 대가족의 5대 장손으로 산 시간까지 정리했습니다.",
+      lead:"데이브레이크 이원석(52)이 12월 13일 밤 방송된 SBS '미운 우리 새끼' 523회에서 5년 전 이혼 뒤의 심경을 꺼냈다. 2011년 결혼해 2021년 이혼한 뒤, 카메라 앞에서 그 속내를 이렇게 길게 털어놓은 것은 이번이 처음이다.",
+      orig:"이원석 이혼 후 \"숨 안 쉬어져\" 고백…데이브레이크 52세 미우새 합류",
+      body:[
+        "무대에서는 '좋다', '들었다 놨다'를 밝게 부르던 보컬인데, 카메라 앞에 앉으니 말투가 달라졌다. “집 근처만 와도 숨이 안 쉬어지고. 살면서 그렇게 힘들었던 적이 없었어.”",
+        "이혼 사실이 처음 알려진 것은 이번이 아니다. 2024년 4월 자신의 블로그에 직접 글을 올렸고 소속사 미스틱스토리도 인정했다. 2년 8개월 만에 같은 이야기가 표정과 목소리로 다시 나왔다.",
+        "해법은 거창하지 않았다. 도보 10분 거리에 사는 누나 집 근처로 이사해, 하루 세 끼와 잔소리가 있는 동네에서 살기 시작했다. “막상 오니까 마음이 안정이 되더라”고 했다.",
+        "닐슨코리아 기준 523회 전국 시청률은 9.1%. 직전 회차 7.9%에서 1.2%포인트 올랐고, 521회 7.4%와 비교하면 두 주 연속 상승이다."
+      ],
+      tags:["#이원석", "#데이브레이크", "#미운우리새끼", "#이원석이혼", "#미우새523회"]
+    },
     {
       id:"p49", cat:"pet-insight", s:"Pet Insight", no:"#004", date:"2026.12.14", iso:"2026-12-14", read:"13분", channel:"ARCHIVE D__", url:"https://mks7983.tistory.com/35",
       img:"assets/posts/a35.jpg", alt:"미아카라 알토 벽 캣타워를 타고 오른 고양이와 MiaCara 로고", w:960, h:540, pos:"",
@@ -676,7 +706,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       tags:["#개모차", "#반려동물", "#타보", "#에어버기", "#제품구조"]
     },
     {
-      id:"p12", cat:"issue", icat:"sports", s:"Issue D__ · 스포츠·컬처", no:"", date:"2026.12.13", iso:"2026-12-13", read:"12분", channel:"ISSUE D__", url:"https://issue-pick-now.tistory.com/19",
+      id:"p12b", cat:"issue", icat:"sports", s:"Issue D__ · 스포츠·컬처", no:"", date:"2026.12.13", iso:"2026-12-13", read:"12분", channel:"ISSUE D__", url:"https://issue-pick-now.tistory.com/19",
       img:"assets/posts/i19.jpg", alt:"김진아 박정현 LPBA 결승 6세트 점수 인포그래픽", w:960, h:698, pos:"",
       title:"김진아 당구 LPBA 첫 우승, 1,636일 만에 — 상금 4,000만원 실수령",
       dek:"김진아(34·하나카드)가 12월 12일 밤 고양 킨텍스 PBA 스타디움에서 열린 LPBA 7차 투어 결승에서 박정현(22·하림)을 세트스코어 4-2로 꺾었다. 2022년 6월 데뷔 후 45번째 대회, 1,636일 만에 잡은 첫 우승 트로피다. 경기 흐름은 잠깐 흔들렸다. 3세트까지 3-0으로 앞서던 흐름이 4세트와 5세트에서 끊기며 3-2까지 쫓겼다.",
@@ -1238,7 +1268,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       tagline:"브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록합니다.",
       metaline:"Design · Packaging · Culture — Seoul",
       lede:"디자이너의 시선으로 브랜드와 포장, 제품의 구조를 읽는 독립 아카이브입니다. 티스토리 ARCHIVE D__에 발행한 글을 모아 보여줍니다.",
-      rows:[["Format","Brand · packaging archive"],["Sections","5 categories"],["Updated","2026.12.14 — 21:36"],["Edition","Vol. 01 / No. 12"]],
+      rows:[["Format","Brand · packaging archive"],["Sections","5 categories"],["Updated","2026.12.14 — 21:36"],["Edition","Vol. 01 / No. 53"]],
       lockup:{src:"assets/archive-lockup.png", w:862, h:208},
       wordmark:{src:"assets/archive-wordmark.png"},
       icon:"assets/archive-icon-512.png",
@@ -1261,7 +1291,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       tagline:"오늘 사람들이 검색한 이슈를 확인된 사실로 정리합니다.",
       metaline:"Money · Mobility · Culture — Seoul",
       lede:"오늘 사람들이 검색한 것만 골라, 보도와 공식 발표로 확인된 사실만 정리하는 이슈 매거진입니다. 티스토리 ISSUE D__에 발행한 글을 모아 보여줍니다.",
-      rows:[["Format","Daily issue magazine"],["Sections","4 categories"],["Updated","2026.12.14 — 19:16"],["Edition","Vol. 01 / No. 12"]],
+      rows:[["Format","Daily issue magazine"],["Sections","4 categories"],["Updated","2026.12.15 — 09:26"],["Edition","Vol. 01 / No. 53"]],
       lockup:{src:"assets/issue-lockup.png", w:779, h:245},
       wordmark:{src:"assets/issue-wordmark.png"},
       icon:"assets/issue-icon-512.png",
