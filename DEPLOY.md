@@ -4,8 +4,9 @@
 - **저장소**: https://github.com/mingbros7983/archive_d (Public)
 - **Pages 설정**: Deploy from a branch / `main` / `/ (root)` — 사용자가 2026-12-14 16:47경 직접 활성화
 - **최초 배포**: 2026-12-14 16:48 (커밋 `a016712`, Pages 빌드 `built`)
-- **최근 반영**: 2026-12-15 18:26 커밋 `a9684af` — `ISSUE D__` `/27` `최태원 노소영 9440억, 24일 대법원 선고 — 지연이자 하루 1억3천`(생활 · 금융 · 정책) 1편 추가 (`POSTS` 최상단 `p56`, 썸네일 `assets/posts/i27.jpg` 960×540 JPEG q82 = 94,309B, 원본 `img-01-choi-noh-court.jpg` 1200×981을 16:9 상단 크롭 — 두 사람 얼굴이 모두 남게). **총 58편(ARCHIVE D__ 34 + ISSUE D__ 24)**, `VOL. 01 — NO. 58`·`Vol. 01 / No. 58`, ISSUE `Updated 2026.12.15 — 18:21`(ARCHIVE는 17:08 유지). 라이브 200(268,413B)·`i27.jpg` 200(94,309B) 확인, 미니앱 `aacd72a4…` 65파일 갱신
-- **직전 반영**: 2026-12-15 17:1x 커밋 `cbe2236` — `Design Lab #008` `/38` `명품 박스 안쪽, 왜 안 보이는 곳에 인쇄할까 · Design Lab #008` 1편 추가 (`POSTS` 최상단 `p55`, 썸네일 `assets/posts/a38.jpg` 960×540 JPEG q84 = 36,679B, 원본 `img-01-hero.jpg` 1344×756). **총 57편(ARCHIVE D__ 34 + ISSUE D__ 23)**, `VOL. 01 — NO. 57`·`Vol. 01 / No. 57`, ARCHIVE `Updated 2026.12.15 — 17:08`(ISSUE는 13:57 유지). 라이브 200·`a38.jpg` 200(36,679B) 확인, 미니앱 `aacd72a4…` 64파일 갱신
+- **최근 반영**: 2026-12-15 19:2x 커밋 `db795c1` — **`OBJECTS` 탭 신설** (`CHANNELS.objects` + `OBJECTS` 7점 + `assets/objects/` 7장). 카드 그리드·가격대 필터·제품 상세 패널까지 동작하고, 외부 쇼핑몰/제휴 링크는 싣지 않았다(애드센스 심의 대응). 라이브 200(289,858B) · `assets/objects/01-tubelor.jpg` 200 · 파일 72개/5.9MB · 미니앱 `aacd72a4…` 갱신
+- **직전 반영**: 2026-12-15 18:26 커밋 `a9684af` — `ISSUE D__` `/27` `최태원 노소영 9440억, 24일 대법원 선고 — 지연이자 하루 1억3천`(생활 · 금융 · 정책) 1편 추가 (`POSTS` 최상단 `p56`, 썸네일 `assets/posts/i27.jpg` 960×540 JPEG q82 = 94,309B, 원본 `img-01-choi-noh-court.jpg` 1200×981을 16:9 상단 크롭 — 두 사람 얼굴이 모두 남게). **총 58편(ARCHIVE D__ 34 + ISSUE D__ 24)**, `VOL. 01 — NO. 58`·`Vol. 01 / No. 58`, ISSUE `Updated 2026.12.15 — 18:21`(ARCHIVE는 17:08 유지). 라이브 200(268,413B)·`i27.jpg` 200(94,309B) 확인, 미니앱 `aacd72a4…` 65파일 갱신
+- **그 전 반영**: 2026-12-15 17:1x 커밋 `cbe2236` — `Design Lab #008` `/38` `명품 박스 안쪽, 왜 안 보이는 곳에 인쇄할까 · Design Lab #008` 1편 추가 (`POSTS` 최상단 `p55`, 썸네일 `assets/posts/a38.jpg` 960×540 JPEG q84 = 36,679B, 원본 `img-01-hero.jpg` 1344×756). **총 57편(ARCHIVE D__ 34 + ISSUE D__ 23)**, `VOL. 01 — NO. 57`·`Vol. 01 / No. 57`, ARCHIVE `Updated 2026.12.15 — 17:08`(ISSUE는 13:57 유지). 라이브 200·`a38.jpg` 200(36,679B) 확인, 미니앱 `aacd72a4…` 64파일 갱신
 - **그 전 반영**: 2026-12-15 14:0x — `ISSUE D__` `/26` `이혜영 40억 빚 대납 고백, 이상민에 사과 요구 — 21년 만 영상편지`(실시간 이슈) 1편 추가 (`POSTS` 최상단 `p54`, 썸네일 `assets/posts/i26.jpg` 960×540 JPEG q84 = 64KB, 원본 `img-01-leehyeyoung-tear.jpg` 1200×668). **총 56편(ARCHIVE D__ 33 + ISSUE D__ 23)**, `VOL. 01 — NO. 56`·`Vol. 01 / No. 56`, ISSUE `Updated 2026.12.15 — 13:57`로 갱신. 라이브 200·`i26.jpg` 200(65,415B) 확인, 미니앱 `aacd72a4…` 63파일 갱신
 - **직전 반영**: 2026-12-15 13:5x 커밋 `0b2f718` — `Brand Lens #011` `/37` `무인양품 라벨이 베이지색인 이유` 1편 추가 (당시 총 55편·`VOL. 01 — NO. 55`)
 - **그 전 반영**: 2026-12-15 10:0x 커밋 `c636bd2` — `Frame by Frame #004` `/36` `어벤져스 둠스데이, 눈 하나만 남긴 마스크 · Frame by Frame #004` 1편 추가 (`POSTS` 최상단 `p52`, 썸네일 `assets/posts/a36.jpg` 960×540 JPEG q84 = 117KB, 원본 `img-01-hero.jpg` 1620×900). **총 54편(ARCHIVE D__ 32 + ISSUE D__ 22)**, `VOL. 01 — NO. 54`·`Vol. 01 / No. 54`, ARCHIVE `Updated 2026.12.15 — 10:02`로 갱신. 라이브 200·`a36.jpg` 200(117,241B) 확인, 미니앱 `aacd72a4…` 62파일 갱신
@@ -30,6 +31,18 @@
 - 썸네일은 `assets/posts/a{티스토리번호}.jpg`(아카이브) / `i{번호}.jpg`(이슈) 규칙. 티스토리 원문 첫 이미지를 가로 960px·JPEG q82~86로 저장한다. 세로로 긴 원문은 얼굴이 들어오게 3:2로 잘라 쓴다(`i24.jpg`).
 - 전체 파일 수: 65개 (미니앱 한도 80개), 합계 5.9MB (한도 30MB). 새 글 1편당 1파일이 늘어나므로 15편쯤 더 쌓이면 오래된 썸네일을 합치거나 `webp`로 줄인다.
 - 개발용 스크린샷·미리보기·미사용 배너는 `dominic-studio/personal-site-preview/`로 옮겨 두었다(사이트 폴더에 두면 미니앱 파일 한도를 잡아먹는다).
+
+## OBJECTS 탭 — 데스크 오브제 셀렉션 (2026-12-15)
+
+`ARCHIVE D__`·`ISSUE D__` 옆 세 번째 탭. 글(`POSTS`)과 별개로 `OBJECTS` 배열 7점을 카드 그리드로 보여주고, 카드를 누르면 같은 reader 패널에서 사진·브랜드·가격·고른 이유·스펙이 열린다.
+
+- **채널 설정**: `CHANNELS.objects` — 로고 이미지 대신 텍스트 락업(`#mast-lockup-txt`), 행 `Format/Pieces/Updated/Edition`, 하단 채널 섹션은 ARCHIVE 두 곳을 그대로 보여준다. `?ch=objects` 또는 `#objects` 딥링크 지원.
+- **필터**: `OBJECT_BANDS` — `전체` / `10만 원 이하` / `10만 원 이상` (`o.priceVal` 기준 10만 원). 검색창은 브랜드·제품명·국가·카테고리·가격·포인트 문장을 훑는다(`o.hay`).
+- **데이터 구조(승인 후 링크·할인코드만 꽂는 자리)**: 각 항목에 `link`(브랜드 공식 스토어)와 `coupon` 필드를 이미 넣어 두었고 **화면에는 출력하지 않는다**. 애드센스 승인 뒤 카드 하단이나 상세 패널에 `o.link`/`o.coupon`만 연결하면 된다. 현재 페이지 어디에도 외부 쇼핑몰 링크·제휴 버튼은 없다.
+- **새 제품 추가**: `OBJECTS`에 `{id, no, brand, name, country, cat, price, priceOrg, priceVal, img, w, h, alt, point, reason, specs:[[라벨,값]], tags, link, coupon}` 형식으로 넣고 사진을 `assets/objects/`에 800px JPEG(40~70KB)로 저장한다. 순서는 `no` 오름차순(가격순)이 기본.
+- **이미지**: `assets/objects/01~07` 7장, 800px 폭 JPEG q92, 장당 18~64KB(합계 약 314KB).
+- **파일 수**: 72개 / 5.9MB (미니앱 한도 80개·30MB) — 제품 1점당 1파일이 늘어난다.
+- **주의**: `POSTS`/`ARCHIVE_CATS`/`ISSUE_CATS`와 기존 탭 동작은 건드리지 않았고, OBJECTS는 `state.channel === "objects"`일 때만 `renderObjects()`로 갈아끼운다.
 
 ## 수정 후 다시 올리는 방법
 
