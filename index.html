@@ -1707,7 +1707,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   }
 
   function objCardHTML(o, i){
-    var idx = pad2(i + 1);
+    var idx = o.no;
     return '<article class="obj" id="'+o.id+'">'
       + '<button class="frame obj-fig" type="button" data-obj="'+o.id+'" aria-label="'+o.brand+' '+o.name+' — 상세 보기">'
       +   '<img src="'+o.img+'" alt="'+o.alt+'" width="'+o.w+'" height="'+o.h+'" loading="lazy" decoding="async">'
