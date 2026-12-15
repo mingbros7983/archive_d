@@ -301,6 +301,39 @@ html[data-view="list"] .sitem.is-wide .sitem-title{font-size:clamp(19px,1.6vw,21
 html[data-view="list"] .sitem.is-wide .sitem-dek{font-size:12.5px;-webkit-line-clamp:2;margin-bottom:12px}
 html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 
+/* ═══════════ objects ═══════════ */
+.lockup-txt{display:inline-block;font-size:clamp(38px,5.2vw,72px);font-weight:800;line-height:.9;letter-spacing:-.055em;text-transform:uppercase;color:var(--ink)}
+.lockup-txt[hidden],.lockup[hidden]{display:none}
+.lockup-txt .dot{color:var(--signal);letter-spacing:0}
+.objects{scroll-margin-top:56px}
+.objects[hidden]{display:none}
+.obj-intro{max-width:64ch;margin:0 0 clamp(20px,2.4vw,32px);font-size:13px;line-height:1.75;color:var(--ink-3);word-break:keep-all;text-wrap:pretty}
+.obj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,48px) var(--gut);align-items:start}
+.obj{min-width:0;display:flex;flex-direction:column}
+.obj-fig{aspect-ratio:1/1;background:#E9E6DF}
+.obj-fig img{object-fit:cover;object-position:center}
+.obj-body{padding-top:14px;display:flex;flex-direction:column;flex:1}
+.obj-body .kicker{margin-bottom:10px;font-size:9px}
+.obj-title{font-size:clamp(17px,1.5vw,20px);font-weight:700;line-height:1.32;letter-spacing:-.035em;margin:0 0 4px;word-break:keep-all}
+.obj-brand{margin:0 0 12px;font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4)}
+.obj-point{margin:0 0 16px;font-size:12.5px;line-height:1.68;color:var(--ink-3);word-break:keep-all;text-wrap:pretty}
+.obj-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:11px}
+.obj-price{font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.obj-price span{display:block;margin-top:2px;font-size:9px;font-weight:400;letter-spacing:.06em;color:var(--ink-4)}
+.obj-foot .go{font-family:inherit;font-size:9px;letter-spacing:.13em;text-transform:uppercase;background:none;border:0;padding:0;cursor:pointer;line-height:1.4;text-align:right}
+.r-fig.is-obj img{aspect-ratio:1/1;object-fit:contain;background:var(--paper-2)}
+.obj-detail-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.obj-detail-price b{font-size:clamp(19px,2.3vw,23px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.obj-detail-price span{font-size:11px;letter-spacing:.05em;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.obj-detail-h{margin:0 0 8px;font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-4)}
+.obj-detail-note{margin:0 0 22px;font-size:14.5px;line-height:1.88;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
+.obj-specs{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.obj-specs li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.obj-specs .k{flex:none;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4)}
+.obj-specs .v{font-size:12px;line-height:1.6;color:var(--ink);text-align:right;word-break:keep-all}
+.obj-detail-foot{margin:0;font-size:11px;line-height:1.7;color:var(--ink-4);word-break:keep-all}
+.viewset[hidden]{display:none}
+
 /* ═══════════ responsive ═══════════ */
 @media (max-width:1180px){
   .lead-media{grid-column:1 / span 7}
@@ -318,6 +351,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 }
 @media (max-width:900px){
   .topbar-meta .vol{display:none}
+  .obj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .filters{-webkit-mask-image:linear-gradient(to right,#000 0,#000 94%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,#000 0,#000 94%,rgba(0,0,0,0) 100%)}
   .lead{grid-template-columns:1fr;row-gap:20px}
   .lead-media,.lead-body{grid-column:1 / -1}
@@ -389,6 +423,12 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   html[data-view="list"] .feature{display:block;padding-top:22px}
   html[data-view="list"] .sitem,html[data-view="list"] .sitem.is-wide{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:14px}
 }
+@media (max-width:560px){
+  .obj-grid{grid-template-columns:1fr;gap:0}
+  .obj{border-top:1px solid var(--line);padding:22px 0}
+  .obj:first-child{border-top:0;padding-top:0}
+  .obj-fig{aspect-ratio:4/3}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
@@ -403,6 +443,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     <ul class="tabs" id="top-tabs">
       <li><a href="#feed" data-channel="archive" aria-current="page">ARCHIVE D__</a></li>
       <li><a href="#feed" data-channel="issue"><span class="sq" aria-hidden="true"></span>ISSUE D__</a></li>
+      <li><a href="#feed" data-channel="objects">OBJECTS</a></li>
     </ul>
     <div class="topbar-meta">
       <span class="date">TUE · 15 DEC 2026</span>
@@ -421,6 +462,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       <source id="mast-src" media="(max-width:1279px)" srcset="assets/archive-wordmark.png">
       <img class="lockup" id="mast-lockup" src="assets/archive-lockup.png" alt="ARCHIVE D__" width="862" height="208" decoding="async">
     </picture>
+    <span class="lockup-txt" id="mast-lockup-txt" hidden>Objects</span>
     <div class="mast-sub">
       <p id="mast-tagline">브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록합니다.</p>
       <i aria-hidden="true"></i>
@@ -438,13 +480,13 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   <div class="tb-in">
     <ul class="filters" id="filters" role="group" aria-label="카테고리 필터"></ul>
     <div class="tb-tools">
-      <p class="tb-count" aria-live="polite"><b id="count">32</b> / <span id="total-count">32</span> posts</p>
+      <p class="tb-count" aria-live="polite"><b id="count">32</b> / <span id="total-count">32</span> <span id="count-unit">posts</span></p>
       <div class="search">
         <label class="sr-only" for="q">글 검색</label>
         <input id="q" type="search" placeholder="제목·태그 검색" autocomplete="off">
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.3"/><path d="M9.3 9.3 13 13"/></svg>
       </div>
-      <div class="viewset" role="group" aria-label="보기 방식">
+      <div class="viewset" id="viewset" role="group" aria-label="보기 방식">
         <button type="button" id="v-grid" aria-pressed="true" title="그리드로 보기" aria-label="그리드로 보기">
           <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="5" height="5"/><rect x="8" y="1" width="5" height="5"/><rect x="1" y="8" width="5" height="5"/><rect x="8" y="8" width="5" height="5"/></svg>
         </button>
@@ -470,9 +512,15 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     <div class="stream" id="tier-stream"></div>
   </section>
 
+  <section class="objects" id="obj-wrap" hidden aria-label="오브제 셀렉션">
+    <div class="shead"><span class="no">01</span><span class="tt">Selected objects</span><span class="ln" aria-hidden="true"></span><span class="meta" id="obj-meta">7 pieces</span></div>
+    <p class="obj-intro" id="obj-intro">책상 위에 두고 오래 볼 물건 일곱 개를 가격순으로 모았습니다. 가격은 2026년 12월 15일 확인값이고 배송·관부가세는 별도입니다. 사진이나 이름을 누르면 고른 이유와 스펙이 열립니다.</p>
+    <div class="obj-grid" id="obj-grid"></div>
+  </section>
+
   <div class="empty" id="empty" hidden>
-    <p>찾는 글이 없습니다.</p>
-    <span>다른 카테고리를 고르거나 검색어를 지워 보세요.</span>
+    <p id="empty-t">찾는 글이 없습니다.</p>
+    <span id="empty-s">다른 카테고리를 고르거나 검색어를 지워 보세요.</span>
     <button type="button" id="reset">전체 글 보기</button>
   </div>
 </main>
@@ -1315,6 +1363,144 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     }
   ];
 
+  /* ── Objects 선택 7점 (2026-12-15 대표님 선택: 카드 2·3·5·6·7·8·13) ──
+     가격은 2026-12-15 확인값. link·coupon은 화면에 쓰지 않고 데이터로만 둔다.
+     애드센스 심의가 끝나면 카드/상세에 링크와 할인코드만 꽂으면 된다. */
+  var OBJECTS = [
+    {
+      id:"ob1", no:"01", brand:"ideaco", name:"TUBELOR 6L", country:"일본", cat:"수납",
+      price:"약 4.1만 원", priceOrg:"¥4,950", priceVal:41000,
+      img:"assets/objects/01-tubelor.jpg", w:800, h:670,
+      alt:"ideaco TUBELOR 6L 휴지통 — 뚜껑을 덮은 모습",
+      point:"책상 밑으로 비닐봉투가 삐져나오는 게 걸린다면. 뚜껑만 덮으면 봉투가 안 보입니다.",
+      reason:"책상 사진에서 제일 어긋나 있는 건 늘 책상 밑 봉투입니다. TUBELOR는 봉투를 본체 안쪽에 걸고 커버만 덮는 2005년 구조로 그 봉투를 지웁니다. iF 디자인어워드 2008과 레드닷 2012를 받았고, 파리 오텔 코스트스나 NY 스탠다드 객실에도 들어갑니다. 20색이라 책상 톤에 맞춰 고르면 되고, 6L는 책상 옆에 두기 좋은 크기입니다.",
+      specs:[
+        ["크기","Ø200 × H300 mm"],
+        ["용량","6 L"],
+        ["소재","ABS + PP (글로시)"],
+        ["구조","이중구조 — 봉투를 본체에 걸고 커버로 덮음"],
+        ["수상","iF 디자인어워드 2008 · 레드닷 2012"],
+        ["컬러","20색"],
+        ["가격","¥4,950 · 약 4.1만 원"]
+      ],
+      tags:["#ideaco","#TUBELOR","#데스크수납"],
+      link:"https://ideaco-store.com/products/209", coupon:""
+    },
+    {
+      id:"ob2", no:"02", brand:"AULUMU", name:"G09 Infinite 360°", country:"중국", cat:"거치",
+      price:"약 6.1만 원", priceOrg:"$45.98", priceVal:61000,
+      img:"assets/objects/02-aulumu-g09.jpg", w:800, h:992,
+      alt:"AULUMU G09 인피니트 360 마그네틱 스탠드에 아이폰을 세운 모습",
+      point:"각도가 끊기는 거치대 대신, 손으로 밀어 멈춘 자리에 그대로 서는 거치대.",
+      reason:"맥세이프 거치대는 대부분 각도가 몇 단으로 끊깁니다. G09은 3축 360° 무단계라 손으로 밀어 멈춘 자리에 그대로 서고, 링 양면이 자석이라 철제 파티션에도 붙습니다. 접으면 링 하나 두께라 가방에 넣어도 자리를 안 먹습니다.",
+      specs:[
+        ["소재","알루미늄 바디"],
+        ["회전","3축 360° 무단계 · 정밀 댐핑"],
+        ["자석","링 양면 자석 · 실리콘 링은 야광"],
+        ["유지력","29.41 N (스펙 표기)"],
+        ["색상","실버 · 버건디 · 글레이셔 등"],
+        ["가격","$45.98 · 국내 45,970~73,900원"]
+      ],
+      tags:["#AULUMU","#맥세이프","#거치대"],
+      link:"https://aulumu.com/products/g09-infinite-360-magsafe-stand", coupon:""
+    },
+    {
+      id:"ob3", no:"03", brand:"SHARGE", name:"Pixel 100 GaN 충전기", country:"중국", cat:"충전",
+      price:"약 7.9만 원", priceOrg:"$59.90", priceVal:79000,
+      img:"assets/objects/03-sharge-pixel.jpg", w:800, h:800,
+      alt:"SHARGE 픽셀 100W GaN 충전기 — 도트 매트릭스 창에 출력이 표시된 모습",
+      point:"충전기에 지금 몇 W가 흐르는지 숫자로 보이면, 충전 중인지 아닌지 확인할 일이 줄어듭니다.",
+      reason:"책상 위 충전기는 다 똑같이 생겼습니다. 이건 브라운 T3 스피커 구멍을 닮은 도트 창에 지금 흐르는 전력을 띄웁니다. 100W 3포트라 맥북에 아이패드·폰을 함께 물려도 남고, 64mm 폭이라 멀티탭 위에 올려도 자리를 크게 먹지 않습니다.",
+      specs:[
+        ["출력","USB-C 3포트 · 최대 100W (140W 모델 별도)"],
+        ["크기","64 × 58 × 37.2 mm"],
+        ["무게","255 g"],
+        ["표시","도트 매트릭스 와트 미터 (T3 스피커 오마주)"],
+        ["색상","화이트 · 그레이"],
+        ["가격","$59.90 · 국내 78,000원"]
+      ],
+      tags:["#SHARGE","#GaN충전기","#픽셀"],
+      link:"https://sharge.com/products/pixel-100-140-charger", coupon:""
+    },
+    {
+      id:"ob4", no:"04", brand:"Minimal Desk Setups", name:"Flow Timer", country:"호주", cat:"타이머",
+      price:"약 13~14.4만 원", priceOrg:"$109", priceVal:130000,
+      img:"assets/objects/04-flow-timer.jpg", w:800, h:800,
+      alt:"플로우 타이머 — 다이얼과 금속 프레임이 보이는 정면",
+      point:"폰 타이머 대신 책상 위에 두는 시계. 다이얼을 한 번 돌리면 25분이 시작됩니다.",
+      reason:"집중이 안 될 때 폰을 집어드는 대신 책상 위 다이얼을 돌리는 쪽입니다. 25분이 끝나면 알아서 쉬는 시간으로 넘어가고, 다시 돌리면 이어집니다. 1,500mAh라 케이블 없이 세워 둘 수 있고, 2025년 8월 킥스타터에서 14분 만에 목표를 채운 뒤 12월부터 배송이 시작돼 아직 남들이 쓰지 않은 타이밍입니다.",
+      specs:[
+        ["크기","106.4 × 71.4 × 21.5 mm"],
+        ["무게","360 g"],
+        ["소재","금속 합금 프레임 + ABS"],
+        ["배터리","1,500 mAh"],
+        ["기능","다이얼 프리셋 · Flow Mode(포모도로 자동 연결) · 자기 도킹"],
+        ["색상","차콜 · 미드나잇 · 프로스트"],
+        ["가격","$109 (현재 10% 할인 $98.10) · 약 13~14.4만 원"]
+      ],
+      tags:["#FlowTimer","#포모도로","#데스크타이머"],
+      link:"https://shop.minimaldesksetups.com/products/flow-timer", coupon:""
+    },
+    {
+      id:"ob5", no:"05", brand:"Orbitkey", name:"Nest v2", country:"호주", cat:"수납·충전",
+      price:"약 16.5만 원", priceOrg:"$124.90", priceVal:165000,
+      img:"assets/objects/05-orbitkey-nest.jpg", w:800, h:800,
+      alt:"오비키 네스트 v2 — 뚜껑을 열어 트레이 칸이 보이는 모습",
+      point:"서랍 하나를 통째로 책상 위에 올려놓은 셈. 뚜껑을 열면 그날 쓸 것만 남습니다.",
+      reason:"데스크 정리의 문제는 수납이 아니라 치울 자리가 없다는 쪽입니다. Nest는 칸을 옮길 수 있는 트레이에 15W 무선충전을 얹어, 뚜껑을 열고 닫는 동작 하나로 책상이 정리됩니다. 뚜껑 힌지가 펜 걸이가 되고, v2는 맥북 어댑터까지 들어가게 깊어졌습니다.",
+      specs:[
+        ["크기","240 × 120 × 50 mm"],
+        ["무게","405 g"],
+        ["상판","15W Qi 무선충전 (아이폰 7.5W)"],
+        ["구조","이동식 파티션 트레이 · 뚜껑 힌지 = 펜 걸이"],
+        ["수납","맥북 어댑터까지 들어가는 깊이 (v2)"],
+        ["가격","$124.90 · 국내 175,000원"]
+      ],
+      tags:["#Orbitkey","#Nest","#무선충전트레이"],
+      link:"https://www.orbitkey.asia/ko/products/네스트-v2", coupon:""
+    },
+    {
+      id:"ob6", no:"06", brand:"Punkt.", name:"AC02 알람시계", country:"스위스", cat:"시계",
+      price:"약 16.8만 원", priceOrg:"CHF 110", priceVal:168000,
+      img:"assets/objects/06-punkt-ac02.jpg", w:800, h:800,
+      alt:"풍크트 AC02 알람시계 — 점 열두 개와 바늘만 있는 사각 다이얼",
+      point:"점 열두 개와 바늘 말고는 아무것도 없는 시계. 침실에서 폰을 밀어내는 용도입니다.",
+      reason:"자스퍼 모리슨이 그린 시계라 다이얼에는 브랜드명이 작게 찍혀 있을 뿐입니다. 점 12개와 시·분침, 그게 전부라 밤에 보면 시계보다 판처럼 보입니다. 화면도 알림도 없어서 침실 책상에 두기 좋습니다.",
+      specs:[
+        ["디자인","Jasper Morrison"],
+        ["다이얼","점 12개 + 시·분침 · 베젤 없는 사각 판"],
+        ["색상","블랙 · 페일 블루"],
+        ["특징","화면·알림 없음 (침실용)"],
+        ["가격","CHF 110 · 약 16.8만 원"]
+      ],
+      tags:["#Punkt","#AC02","#알람시계"],
+      link:"https://www.punkt.ch/products/ac02-alarm-clock", coupon:""
+    },
+    {
+      id:"ob7", no:"07", brand:"Work Louder", name:"Creator Micro 2", country:"캐나다", cat:"입력",
+      price:"약 22.3~26.2만 원", priceOrg:"$168~198", priceVal:223000,
+      img:"assets/objects/07-work-louder.jpg", w:800, h:800,
+      alt:"워크라우더 크리에이터 마이크로 2 — 키캡과 노브가 보이는 위에서 본 모습",
+      point:"일러랑 피그마 단축키를 왼손 키 13개로 옮기는 물건. 키캡에 뭘 넣을지 정하는 재미가 있습니다.",
+      reason:"포토샵·일러·피그마 단축키를 왼손 키 13개에 옮겨 두면 오른손은 마우스에서 떼지 않아도 됩니다. 노브에 브러시 크기, 조이스틱에 캔버스 이동, 터치 센서에 레이어 토글을 붙여 두는 식입니다. 바닥은 CNC 알루미늄 한 덩어리이고, 키캡에 뭘 넣을지 정하는 것부터가 이 물건의 절반입니다.",
+      specs:[
+        ["입력","13키 + 클릭 로터리 노브 + 조이스틱 + 터치 센서"],
+        ["바디","CNC 알루미늄 (Pro는 프레임까지 알루미늄)"],
+        ["연결","Base 유선 $168 / Pro 무선 $198 · 2,100mAh"],
+        ["액세서리","프로스트 프레임 $34 · 매트 · 케이블"],
+        ["가격","약 22.3만~26.2만 원"]
+      ],
+      tags:["#WorkLouder","#매크로패드","#크리에이터"],
+      link:"https://www.worklouder.cc/shop/keyboards/creator-micro-2", coupon:""
+    }
+  ];
+
+  var OBJECT_BANDS = [
+    {id:"all", label:"All"},
+    {id:"under", label:"10만 원 이하"},
+    {id:"over", label:"10만 원 이상"}
+  ];
+
   var ARCHIVE_CATS = [
     {id:"all", label:"All"},
     {id:"brand-lens", label:"Brand Lens"},
@@ -1377,11 +1563,36 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       ],
       note:"오늘 사람들이 검색한 이슈를 보도와 공식 발표로 확인해 정리하는 매거진입니다. 이 페이지는 <b>2026.12.14</b>에 만든 리뉴얼 시안이고, 글은 티스토리 <b>ISSUE D__</b>에 실제로 발행된 것입니다.",
       mark:"Issue D__"
+    },
+    objects: {
+      name:"OBJECTS",
+      docTitle:"OBJECTS — 디자이너가 고른 책상 위 오브제 7",
+      h1:"OBJECTS — 디자이너가 직접 고른 책상 위 오브제 셀렉션",
+      kicker:"Desk objects — selected in Seoul",
+      tagline:"남들 다 사는 것 말고, 먼저 갖고 싶은 것만 골랐습니다.",
+      metaline:"Desk · Storage · Time — Seoul",
+      lede:"책상 위에 두고 오래 볼 만한 물건 일곱 개를 골랐습니다. 사진과 가격, 고른 이유와 스펙만 담았고, 가격은 2026년 12월 15일 확인값이라 배송·관부가세는 별도입니다.",
+      rows:[["Format","Curated objects"],["Pieces","7 selected"],["Updated","2026.12.15"],["Edition","Selection 01"]],
+      lockup:null, wordmark:null,
+      icon:"assets/archive-icon-512.png",
+      chanTitle:"Archive channels",
+      searchHint:"브랜드·제품 검색",
+      rss:"https://mks7983.tistory.com/rss",
+      top:[["Tistory","https://mks7983.tistory.com"],["Naver","https://blog.naver.com/mks7983"],["RSS","https://mks7983.tistory.com/rss"]],
+      dests:[
+        {logo:"assets/archive-wordmark.png", alt:"ARCHIVE D__", host:"mks7983.tistory.com", desc:"브랜드·패키지·디자인을 디자이너의 시선으로 읽는 아카이브. 이 사이트의 원문 채널입니다.", href:"https://mks7983.tistory.com"},
+        {logo:"assets/archive-wordmark.png", alt:"ARCHIVE D__", host:"blog.naver.com/mks7983", desc:"같은 글을 1인칭 구어체로 다시 쓴 네이버 블로그. 사진과 함께 읽습니다.", href:"https://blog.naver.com/mks7983"}
+      ],
+      note:"책상 위 오브제를 디자이너의 시선으로 고르는 셀렉션입니다. 가격은 <b>2026.12.15</b> 확인값이고 배송·관부가세는 별도입니다.",
+      mark:"Objects"
     }
   };
 
   POSTS.forEach(function(p){
     p.hay = (p.title+" "+p.dek+" "+p.s+" "+p.no+" "+p.tags.join(" ")+" "+p.channel).toLowerCase().replace(/\s+/g,"");
+  });
+  OBJECTS.forEach(function(o){
+    o.hay = (o.brand+" "+o.name+" "+o.country+" "+o.cat+" "+o.price+" "+o.point+" "+o.tags.join(" ")).toLowerCase().replace(/\s+/g,"");
   });
 
   var state = {channel:"archive", cat:"all", q:"", view:"grid"};
@@ -1465,6 +1676,14 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 
   function buildFilters(){
     var ul = $("filters");
+    if(state.channel === "objects"){
+      ul.innerHTML = OBJECT_BANDS.map(function(c){
+        var n = c.id === "all" ? OBJECTS.length : OBJECTS.filter(function(o){ return objBand(o) === c.id; }).length;
+        return '<li><button class="chip" type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===state.cat)+'">'
+          + c.label + '<b>'+n+'</b></button></li>';
+      }).join("");
+      return;
+    }
     var base = channelPosts();
     var cats = state.channel === "issue" ? ISSUE_CATS : ARCHIVE_CATS;
     ul.innerHTML = cats.map(function(c){
@@ -1475,7 +1694,58 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     }).join("");
   }
 
+  /* ── objects ─────────────────────────────────────────── */
+  function objBand(o){ return o.priceVal < 100000 ? "under" : "over"; }
+
+  function objectList(){
+    var term = norm(state.q);
+    return OBJECTS.filter(function(o){
+      var okBand = state.cat === "all" || objBand(o) === state.cat;
+      var okTerm = !term || o.hay.indexOf(term) > -1;
+      return okBand && okTerm;
+    });
+  }
+
+  function objCardHTML(o, i){
+    var idx = pad2(i + 1);
+    return '<article class="obj" id="'+o.id+'">'
+      + '<button class="frame obj-fig" type="button" data-obj="'+o.id+'" aria-label="'+o.brand+' '+o.name+' — 상세 보기">'
+      +   '<img src="'+o.img+'" alt="'+o.alt+'" width="'+o.w+'" height="'+o.h+'" loading="lazy" decoding="async">'
+      + '</button>'
+      + '<div class="obj-body">'
+      +   '<p class="kicker"><span class="idx" aria-hidden="true">'+idx+'</span><i class="x"></i><span class="s">'+o.cat+'</span><i class="x"></i><span>'+o.country+'</span></p>'
+      +   '<h3 class="obj-title"><button class="t" type="button" data-obj="'+o.id+'">'+o.name+'</button></h3>'
+      +   '<p class="obj-brand">'+o.brand+'</p>'
+      +   '<p class="obj-point">'+o.point+'</p>'
+      +   '<div class="obj-foot"><span class="obj-price">'+o.price+'<span>'+o.priceOrg+'</span></span>'
+      +     '<button class="go" type="button" data-obj="'+o.id+'">상세 보기 '+ARROW+'</button></div>'
+      + '</div></article>';
+  }
+
+  function renderObjects(){
+    var list = objectList();
+    $("tier-lead").innerHTML = "";
+    $("tier-feature").innerHTML = "";
+    $("tier-stream").innerHTML = "";
+    $("sec-feature").hidden = true;
+    $("sec-stream").hidden = true;
+    $("obj-wrap").hidden = false;
+    $("count").textContent = list.length;
+    $("total-count").textContent = OBJECTS.length;
+    $("obj-meta").textContent = list.length + (list.length === 1 ? " piece" : " pieces");
+    $("obj-grid").innerHTML = list.map(objCardHTML).join("");
+    $("empty-t").textContent = "찾는 오브제가 없습니다.";
+    $("empty-s").textContent = "가격대를 바꾸거나 검색어를 지워 보세요.";
+    $("reset").textContent = "전체 오브제 보기";
+    $("empty").hidden = list.length > 0;
+  }
+
   function render(){
+    if(state.channel === "objects"){ renderObjects(); return; }
+    $("obj-wrap").hidden = true;
+    $("empty-t").textContent = "찾는 글이 없습니다.";
+    $("empty-s").textContent = "다른 카테고리를 고르거나 검색어를 지워 보세요.";
+    $("reset").textContent = "전체 글 보기";
     var base = channelPosts();
     var list = filtered();
     var leadEl = $("tier-lead"), featSec = $("sec-feature"), streamSec = $("sec-stream");
@@ -1533,10 +1803,19 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     $("mast-metaline").textContent = c.metaline;
     $("mast-lede").textContent = c.lede;
 
-    var img = $("mast-lockup");
-    img.src = c.lockup.src; img.width = c.lockup.w; img.height = c.lockup.h; img.alt = c.name;
-    $("mast-src").srcset = c.wordmark.src;
+    var img = $("mast-lockup"), ltxt = $("mast-lockup-txt");
+    if(c.lockup){
+      img.hidden = false;
+      img.src = c.lockup.src; img.width = c.lockup.w; img.height = c.lockup.h; img.alt = c.name;
+      if(c.wordmark) $("mast-src").srcset = c.wordmark.src;
+      if(ltxt) ltxt.hidden = true;
+    } else {
+      img.hidden = true;
+      if(ltxt) ltxt.hidden = false;
+    }
     $("favicon").href = c.icon;
+    $("count-unit").textContent = state.channel === "objects" ? "pieces" : "posts";
+    $("viewset").hidden = state.channel === "objects";
 
     $("mast-rows").innerHTML = c.rows.map(function(r){
       return '<li><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></li>';
@@ -1576,7 +1855,8 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   /* ── channel init & switch ───────────────────────────── */
   (function initChannel(){
     var h = (location.hash || "").replace("#", "");
-    if(h === "issue" || h === "archive") state.channel = h;
+    if(h === "issue" || h === "archive" || h === "objects") state.channel = h;
+    else if(/[?&]ch=objects/.test(location.search)) state.channel = "objects";
     else if(/[?&]ch=issue/.test(location.search)) state.channel = "issue";
   })();
 
@@ -1602,7 +1882,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     state.cat = "all";
     state.q = "";
     $("q").value = "";
-    try{ history.replaceState(null, "", state.channel === "issue" ? "#issue" : "#archive"); }catch(err){}
+    try{ history.replaceState(null, "", state.channel === "issue" ? "#issue" : state.channel === "objects" ? "#objects" : "#archive"); }catch(err){}
     applyChannel();
     buildFilters();
     render();
@@ -1637,12 +1917,48 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   });
 
   /* ── reader ─────────────────────────────────────────── */
+  /* ── object detail (same panel as the reader, no outbound link) ── */
+  function openObject(id){
+    var o = OBJECTS.filter(function(x){ return x.id === id; })[0];
+    if(!o) return;
+    lastFocus = document.activeElement;
+
+    $("r-label").textContent = "Objects — " + o.no + " / " + pad2(OBJECTS.length);
+    $("r-out").hidden = true;
+
+    var specs = o.specs.map(function(s){
+      return '<li><span class="k">'+s[0]+'</span><span class="v">'+s[1]+'</span></li>';
+    }).join("");
+
+    rScroll.innerHTML =
+      '<figure class="r-fig is-obj"><img src="'+o.img+'" alt="'+o.alt+'" width="'+o.w+'" height="'+o.h+'" decoding="async"></figure>'
+      + '<div class="r-body">'
+      +   '<p class="kicker"><span class="s">'+o.cat+'</span><i class="x"></i><span>'+o.brand+'</span><i class="x"></i><span>'+o.country+'</span></p>'
+      +   '<h2 class="r-title">'+o.name+'</h2>'
+      +   '<p class="obj-detail-price"><b>'+o.price+'</b><span>'+o.priceOrg+' · 2026.12.15 확인</span></p>'
+      +   '<p class="obj-detail-h">고른 이유</p>'
+      +   '<p class="obj-detail-note">'+o.reason+'</p>'
+      +   '<p class="obj-detail-h">스펙</p>'
+      +   '<ul class="obj-specs">'+specs+'</ul>'
+      +   '<ul class="r-tags">'+o.tags.map(function(t){ return "<li>"+t+"</li>"; }).join("")+'</ul>'
+      +   '<p class="obj-detail-foot">가격은 2026년 12월 15일 확인값이고 배송·관부가세는 별도입니다. 구매처 링크는 준비하고 있습니다.</p>'
+      + '</div>';
+
+    rScroll.scrollTop = 0;
+    reader.hidden = false;
+    reader.setAttribute("aria-hidden","false");
+    document.body.classList.add("is-locked");
+    requestAnimationFrame(function(){ reader.classList.add("is-open"); });
+    setTimeout(function(){ reader.querySelector(".r-close").focus(); }, 60);
+  }
+
   function openReader(id){
     var p = POSTS.filter(function(x){ return x.id === id; })[0];
     if(!p) return;
     lastFocus = document.activeElement;
 
     $("r-label").textContent = "Reading — " + p.channel;
+    $("r-out").hidden = false;
     $("r-out").href = p.url;
 
     var body = p.body.map(function(t){ return "<p>"+t+"</p>"; }).join("");
@@ -1679,6 +1995,8 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   }
 
   document.addEventListener("click", function(e){
+    var objHit = e.target.closest("[data-obj]");
+    if(objHit){ e.preventDefault(); openObject(objHit.getAttribute("data-obj")); return; }
     var opener = e.target.closest("[data-open]");
     if(opener){ e.preventDefault(); openReader(opener.getAttribute("data-open")); return; }
     if(e.target.closest("[data-close]") && !reader.hidden) closeReader();
