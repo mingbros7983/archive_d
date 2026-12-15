@@ -406,7 +406,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
     </ul>
     <div class="topbar-meta">
       <span class="date">TUE · 15 DEC 2026</span>
-      <span class="vol">VOL. 01 — NO. 54</span>
+      <span class="vol">VOL. 01 — NO. 55</span>
       <ul class="chan" id="top-chan" aria-label="발행 채널"></ul>
     </div>
   </div>
@@ -438,7 +438,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   <div class="tb-in">
     <ul class="filters" id="filters" role="group" aria-label="카테고리 필터"></ul>
     <div class="tb-tools">
-      <p class="tb-count" aria-live="polite"><b id="count">31</b> / <span id="total-count">31</span> posts</p>
+      <p class="tb-count" aria-live="polite"><b id="count">32</b> / <span id="total-count">32</span> posts</p>
       <div class="search">
         <label class="sr-only" for="q">글 검색</label>
         <input id="q" type="search" placeholder="제목·태그 검색" autocomplete="off">
@@ -534,6 +534,20 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 
   /* ── 글 데이터 (전부 실제 발행 글) ───────────────────── */
   var POSTS = [
+    {
+      id:"p53", cat:"brand-lens", s:"Brand Lens", no:"#011", date:"2026.12.15", iso:"2026-12-15", read:"12분", channel:"ARCHIVE D__", url:"https://mks7983.tistory.com/37",
+      img:"assets/posts/a37.jpg", alt:"무인양품 베이지 라벨과 포장이 놓인 매장 히어로 컷", w:960, h:540, pos:"",
+      title:"무인양품 라벨이 베이지색인 이유 — 46년 규칙 · Brand Lens #011",
+      dek:"무인양품 라벨은 46년째 거의 같은 베이지색입니다. 1980년 12월 40개 품목으로 시작한 브랜드가 이 색을 유지하는 이유는 취향이 아니라 펄프를 표백하지 않는 종이 공정에 있습니다. 라벨을 광고가 아닌 규격으로 쓰는 방식과, 매장 진열이 브랜드의 그래픽을 대신하는 구조를 디자인 관점에서 읽었습니다.",
+      lead:"무인양품 라벨은 46년째 거의 같은 베이지색이다. 1980년 12월 40개 품목으로 시작한 브랜드가 지금까지 이 색을 유지하는 이유는 취향이 아니라 종이를 만드는 공정에 있다.",
+      body:[
+        "지금 매장에서든 온라인스토어에서든, 제품에 붙은 라벨과 태그는 대부분 표백하지 않은 크라프트 계열 종이에 검정 한 도로 인쇄된다. 사진도, 형압도, 금박도 없다. 대신 품명과 소재, 원산지, 주의사항이 같은 자리에 같은 크기로 놓인다.",
+        "무인양품이 공식적으로 밝히는 정의는 한 줄이다. ‘무인양품이란, 표시가 없는 좋은 상품(しるしの無い良い品)’이라는 뜻이다. 표시란 브랜드를 알리는 마크이거나 디자이너의 이름이고, 상품의 기능·품질·가치와 관계없이 사람에게 주는 이미지만을 가리킨다. 로고를 크게 쓰지 않는 것도, 포장에 아무것도 인쇄하지 않는 것도, 색을 좁게 쓰는 것도 여기서 나온다.",
+        "공식 소개에는 종이 이야기가 한 줄 더 있다. 펄프를 표백하는 공정을 생략하면 종이가 얇은 베이지색이 되는데, 무인양품은 그 종이로 노트와 메모지를 만들고 포장재와 라벨에도 썼다고 설명한다. 색을 고른 게 아니라 색이 남은 것이다. 표백한 흰 종이 위에 검정 한 도를 얹으면 인쇄물이 되고, 표백하지 않은 종이에 검정 한 도를 얹으면 표시가 된다.",
+        "라벨을 규격으로 쓰면 얻는 것이 하나 더 있다. 새 제품이 라벨을 새로 디자인하지 않아도 된다. 카테고리가 늘어나도 라벨 양식은 그대로다. 이게 46년 동안 라벨이 바뀌지 않은 실무적인 이유이기도 하다."
+      ],
+      tags:["#무인양품", "#라벨디자인", "#포장디자인", "#무인양품라벨", "#브랜드분석"]
+    },
     {
       id:"p52", cat:"frame-by-frame", s:"Frame by Frame", no:"#004", date:"2026.12.15", iso:"2026-12-15", read:"12분", channel:"ARCHIVE D__", url:"https://mks7983.tistory.com/36",
       img:"assets/posts/a36.jpg", alt:"어벤져스 둠스데이 닥터 둠 마스크의 초록 눈 클로즈업", w:960, h:540, pos:"",
@@ -1282,7 +1296,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       tagline:"브랜드의 의도와 패키지 디테일을 디자이너의 시선으로 기록합니다.",
       metaline:"Design · Packaging · Culture — Seoul",
       lede:"디자이너의 시선으로 브랜드와 포장, 제품의 구조를 읽는 독립 아카이브입니다. 티스토리 ARCHIVE D__에 발행한 글을 모아 보여줍니다.",
-      rows:[["Format","Brand · packaging archive"],["Sections","5 categories"],["Updated","2026.12.15 — 10:02"],["Edition","Vol. 01 / No. 54"]],
+      rows:[["Format","Brand · packaging archive"],["Sections","5 categories"],["Updated","2026.12.15 — 13:57"],["Edition","Vol. 01 / No. 55"]],
       lockup:{src:"assets/archive-lockup.png", w:862, h:208},
       wordmark:{src:"assets/archive-wordmark.png"},
       icon:"assets/archive-icon-512.png",
@@ -1305,7 +1319,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       tagline:"오늘 사람들이 검색한 이슈를 확인된 사실로 정리합니다.",
       metaline:"Money · Mobility · Culture — Seoul",
       lede:"오늘 사람들이 검색한 것만 골라, 보도와 공식 발표로 확인된 사실만 정리하는 이슈 매거진입니다. 티스토리 ISSUE D__에 발행한 글을 모아 보여줍니다.",
-      rows:[["Format","Daily issue magazine"],["Sections","4 categories"],["Updated","2026.12.15 — 09:26"],["Edition","Vol. 01 / No. 54"]],
+      rows:[["Format","Daily issue magazine"],["Sections","4 categories"],["Updated","2026.12.15 — 09:26"],["Edition","Vol. 01 / No. 55"]],
       lockup:{src:"assets/issue-lockup.png", w:779, h:245},
       wordmark:{src:"assets/issue-wordmark.png"},
       icon:"assets/issue-icon-512.png",
