@@ -308,20 +308,20 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 .objects{scroll-margin-top:56px}
 .objects[hidden]{display:none}
 .obj-intro{max-width:64ch;margin:0 0 clamp(20px,2.4vw,32px);font-size:13px;line-height:1.75;color:var(--ink-3);word-break:keep-all;text-wrap:pretty}
-.obj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,48px) var(--gut);align-items:start}
+.obj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,48px) var(--gut);align-items:stretch}
 .obj{min-width:0;display:flex;flex-direction:column}
 .obj-fig{aspect-ratio:1/1;background:#E9E6DF}
 .obj-fig img{object-fit:cover;object-position:center}
 .obj-body{padding-top:14px;display:flex;flex-direction:column;flex:1}
 .obj-body .kicker{margin-bottom:10px;font-size:9px}
 .obj-title{font-size:clamp(17px,1.5vw,20px);font-weight:700;line-height:1.32;letter-spacing:-.035em;margin:0 0 4px;word-break:keep-all}
-.obj-brand{margin:0 0 12px;font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4)}
+.obj-brand{margin:0 0 12px;font-size:9.5px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-4)}
 .obj-point{margin:0 0 16px;font-size:12.5px;line-height:1.68;color:var(--ink-3);word-break:keep-all;text-wrap:pretty}
 .obj-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:11px}
 .obj-price{font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .obj-price span{display:block;margin-top:2px;font-size:9px;font-weight:400;letter-spacing:.06em;color:var(--ink-4)}
 .obj-foot .go{font-family:inherit;font-size:9px;letter-spacing:.13em;text-transform:uppercase;background:none;border:0;padding:0;cursor:pointer;line-height:1.4;text-align:right}
-.r-fig.is-obj img{aspect-ratio:1/1;object-fit:contain;background:var(--paper-2)}
+.r-fig.is-obj img{aspect-ratio:1/1;object-fit:contain;background:var(--paper-2);max-height:min(58vh,560px)}
 .obj-detail-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .obj-detail-price b{font-size:clamp(19px,2.3vw,23px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .obj-detail-price span{font-size:11px;letter-spacing:.05em;color:var(--ink-4);font-variant-numeric:tabular-nums}
@@ -514,7 +514,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
 
   <section class="objects" id="obj-wrap" hidden aria-label="오브제 셀렉션">
     <div class="shead"><span class="no">01</span><span class="tt">Selected objects</span><span class="ln" aria-hidden="true"></span><span class="meta" id="obj-meta">7 pieces</span></div>
-    <p class="obj-intro" id="obj-intro">책상 위에 두고 오래 볼 물건 일곱 개를 가격순으로 모았습니다. 가격은 2026년 12월 15일 확인값이고 배송·관부가세는 별도입니다. 사진이나 이름을 누르면 고른 이유와 스펙이 열립니다.</p>
+    <p class="obj-intro" id="obj-intro">국내 데스크 사진에서 잘 안 보이는 것, 가격보다 구조가 먼저 보이는 것부터 골랐습니다. 사진이나 이름을 누르면 그 물건을 고른 이유와 스펙이 열립니다.</p>
     <div class="obj-grid" id="obj-grid"></div>
   </section>
 
