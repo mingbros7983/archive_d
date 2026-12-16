@@ -446,7 +446,7 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
       <li><a href="#feed" data-channel="objects">OBJECTS</a></li>
     </ul>
     <div class="topbar-meta">
-      <span class="date">TUE · 15 DEC 2026</span>
+      <time class="date" id="top-date" datetime="2026-12-16">WED · 16 DEC 2026</time>
       <span class="vol">VOL. 01 — NO. 61</span>
       <ul class="chan" id="top-chan" aria-label="발행 채널"></ul>
     </div>
@@ -1650,6 +1650,31 @@ html[data-view="list"] .sitem .mini-foot{margin-top:12px}
   var ARROW = '<svg width="12" height="9" viewBox="0 0 12 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 4.5h9.5M7 1l3.5 3.5L7 8"/></svg>';
   var pad2 = function(n){ return ("0"+n).slice(-2); };
   var norm = function(s){ return (s||"").toLowerCase().replace(/\s+/g,""); };
+
+  /* ── 상단 날짜: Asia/Seoul 기준 오늘 ─────────────────── */
+  (function setTopDate(){
+    var el = $("top-date");
+    if(!el) return;
+    var WD = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+    var MO = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    var now = new Date(), y = 0, m = 0, d = 0, w = -1;
+    if(typeof Intl === "object" && Intl.DateTimeFormat){
+      try{
+        var part = {};
+        new Intl.DateTimeFormat("en-US", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit", weekday:"short"})
+          .formatToParts(now).forEach(function(x){ part[x.type] = x.value; });
+        y = parseInt(part.year, 10); m = parseInt(part.month, 10); d = parseInt(part.day, 10);
+        w = WD.indexOf(String(part.weekday || "").toUpperCase().slice(0, 3));
+      }catch(err){ y = 0; m = 0; d = 0; w = -1; }
+    }
+    if(!y || !m || !d){
+      // Intl을 못 쓰는 환경: UTC+9로 계산
+      var kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+      y = kst.getUTCFullYear(); m = kst.getUTCMonth() + 1; d = kst.getUTCDate(); w = kst.getUTCDay();
+    }
+    el.textContent = (w >= 0 ? WD[w] : "") + " · " + pad2(d) + " " + MO[m - 1] + " " + y;
+    el.setAttribute("datetime", y + "-" + pad2(m) + "-" + pad2(d));
+  })();
 
   function kicker(p, withIdx, idx){
     var bits = [];
