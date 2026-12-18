@@ -86,3 +86,9 @@ push 후 30초~1분이면 자동 반영됩니다(브랜치 배포). 캐시가 �
   → 새 저장소가 필요하거나 Pages를 껐다 켜야 할 때는 사용자가 웹에서 직접 해야 합니다.
 - Pages 무료 플랜은 공개 저장소만 지원합니다.
 - 푸터의 구독 이메일 폼은 백엔드가 없어 실제로 전송되지 않습니다. 필요하면 RSS 링크 안내로 바꾸거나 외부 폼 서비스에 연결해야 합니다.
+
+## 도구 페이지 `tools/` (2026-12-18 추가)
+
+- ISSUE D__ 실용 이슈 글에 붙이는 계산기·자가진단 도구를 `tools/{slug}.html` 단일 파일로 둔다. 첫 도구: `tools/eitc-calculator.html` — 근로장려금 계산기(2026년 귀속 현행 vs 2027년 귀속 개정안, 반기 35%·재산 50% 반영). 배포 URL `https://mingbros7983.github.io/archive_d/tools/eitc-calculator.html`.
+- 도구는 `../index.html`·`../assets/issue-icon-512.png`를 상대 경로로 참조하고, Pretendard는 jsDelivr CDN을 쓴다(사이트와 동일 팔레트 `#F4F2ED`/`#B8391F`). `POSTS` 목록에는 글 공개 발행 시점에만 연결한다(임시저장 단계에서는 `tools/` 파일만 배포).
+- 원본은 `dominic-studio/personal-site/tools/`에도 사본을 둔다(`cp -a personal-site/tools/. personal-site-repo/tools/` 방식). 미니앱 파일 한도(80개)에 도구 파일 수가 더해지므로 새 글 썸네일은 기존처럼 data URI로 심는다.
