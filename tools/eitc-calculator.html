@@ -315,17 +315,17 @@ footer.foot a{text-decoration:underline;text-underline-offset:3px}
 
     $('amt-cur').textContent = curWon > 0 ? fmtMan(curWon) : '0원';
     $('won-cur').textContent = curWon > 0 ? '약 ' + fmtWon(curWon) : (c.amount === 0 ? (inc >= rc.limit ? '총소득 기준 초과' : '재산 요건 초과') : '—');
-    $('meta-cur').innerHTML = '총소득 기준 <b>' + (rc.limit/100).toFixed(0) + '00만 원 미만</b> · 최대 <b>' + rc.max + '만 원</b><br>' + zoneText(c.zone);
+    $('meta-cur').innerHTML = '총소득 기준 <b>' + rc.limit.toLocaleString('ko-KR') + '만 원 미만</b> · 최대 <b>' + rc.max + '만 원</b><br>' + zoneText(c.zone);
 
     $('amt-new').textContent = newWon > 0 ? fmtMan(newWon) : '0원';
     $('won-new').textContent = newWon > 0 ? '약 ' + fmtWon(newWon) : (n.amount === 0 ? (inc >= rn.limit ? '총소득 기준 초과' : '재산 요건 초과') : '—');
-    $('meta-new').innerHTML = '총소득 기준 <b>' + (rn.limit/100).toFixed(0) + '00만 원 미만</b> · 최대 <b>' + rn.max + '만 원</b><br>' + zoneText(n.zone);
+    $('meta-new').innerHTML = '총소득 기준 <b>' + rn.limit.toLocaleString('ko-KR') + '만 원 미만</b> · 최대 <b>' + rn.max + '만 원</b><br>' + zoneText(n.zone);
 
     // note: 반기 35% (현행 2026년 귀속 상반기분)
     var half = $('note-half');
     if(propFactor > 0 && c.amount > 0){
       var halfWon = round1000(c.amount * 10000 * propFactor * 0.35);
-      half.innerHTML = '<b>2026년 귀속 반기 신청 시</b> — 12월 상반기분으로 연간 예상액의 35%인 <b>약 ' + fmtWon(halfWon) + '</b>를 먼저 받고, 다음 해 6월 정산에서 차이를 더 받거나 돌려냅니다. (상반기분 15만 원 미만이면 지급 유보)';
+      half.innerHTML = '<b>2026년 귀속 반기 신청 시</b> — 12월 상반기분으로 연간 예상액의 35%인 <b>약 ' + fmtWon(halfWon) + '</b>을 먼저 받고, 다음 해 6월 정산에서 차이를 더 받거나 돌려냅니다. (상반기분 15만 원 미만이면 지급 유보)';
     } else if(propFactor > 0 && n.amount > 0 && c.amount === 0){
       half.innerHTML = '<b>2026년 귀속(현행) 소득 기준을 넘어 지급 대상이 아닙니다.</b> 2027년 개정안 기준으로는 대상이 됩니다. 새 기준은 2027년 9월 신청분부터 적용됩니다.';
     } else {
