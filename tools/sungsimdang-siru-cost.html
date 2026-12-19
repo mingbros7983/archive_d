@@ -347,7 +347,8 @@ footer.foot a{text-decoration:underline;text-underline-offset:3px}
       var visit = base + directCost;
       var diff = total - visit;
       var msg = '<b>직접 방문 총액: ' + won(visit) + '</b> (정가 ' + won(base) + ' + 교통·기타 ' + won(directCost) + ')<br>';
-      if(diff > 0) msg += '구매대행이 <b>' + won(diff) + '</b> 더 비쌉니다. 대신 직접 가면 대기 시간이 듭니다.';
+      if(feeTotal <= 0) msg += '교통·기타 <b>' + won(directCost) + '</b>을 더 내고 직접 가는 경우입니다. 줄 서는 시간도 따로 듭니다.';
+      else if(diff > 0) msg += '구매대행이 <b>' + won(diff) + '</b> 더 비쌉니다. 대신 직접 가면 대기 시간이 듭니다.';
       else if(diff < 0) msg += '구매대행이 <b>' + won(-diff) + '</b> 더 쌉니다. 다만 성심당은 구매대행을 공식 금지하고 있고, 변질·파손 위험은 그대로입니다.';
       else msg += '두 방법의 비용이 같습니다. 대기 시간과 운송 위험을 함께 따져 보세요.';
       direct.hidden = false; direct.innerHTML = msg;
