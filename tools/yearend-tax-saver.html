@@ -329,6 +329,7 @@ footer.foot a{text-decoration:underline;text-underline-offset:3px}
   function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function wonPart(n){ return n > 0 ? won(n) : '0원'; }
   function fmtMan(v){ return (Math.round(v * 10) / 10).toLocaleString('ko-KR'); }
+  function pct(r){ return (Math.round(r * 1000) / 10) + '%'; }
 
   function marginal(gross){
     if (gross <= 70000000) return 0.165;
@@ -407,7 +408,7 @@ footer.foot a{text-decoration:underline;text-underline-offset:3px}
 
     // header
     var badge = $('badge');
-    badge.textContent = '총급여 ' + fmtMan(gross / 10000) + '만 원 · ' + (penRate * 100) + '% 구간';
+    badge.textContent = '총급여 ' + fmtMan(gross / 10000) + '만 원 · ' + pct(penRate) + ' 구간';
     badge.className = 'badge' + (gross <= 55000000 ? ' on' : ' off');
 
     $('amt-total').textContent = won(total);
@@ -419,7 +420,7 @@ footer.foot a{text-decoration:underline;text-underline-offset:3px}
 
     // rows
     var rows = [
-      ['연금저축·IRP 세액공제', '공제대상 ' + fmtMan(penBase) + '만 원' + (isaExtra > 0 ? ' + ISA ' + fmtMan(isaExtra) + '만' : '') + ' × ' + (penRate * 100) + '%', penSave],
+      ['연금저축·IRP 세액공제', '공제대상 ' + fmtMan(penBase) + '만 원' + (isaExtra > 0 ? ' + ISA ' + fmtMan(isaExtra) + '만' : '') + ' × ' + pct(penRate), penSave],
       ['고향사랑기부금 세액공제', fmtMan(donate) + '만 원' + (donate <= 10 ? ' × 100%' : (donate <= 20 ? ' (10만 100% + ' + fmtMan(donate - 10) + '만 44%)' : ' (20만까지 44% + 초과분 16.5%)')), donSave],
       ['월세 세액공제', (gross > 80000000 ? '총급여 8,000만 초과 — 대상 아님' : fmtMan(rentBase) + '만 원 × ' + (rentRate * 100).toFixed(1) + '%' + (rent > 1000 ? ' (1,000만 한도)' : '')), rentSave],
       ['교육비 세액공제', '학원비 ' + fmtMan(Math.min(arts, 300)) + '만 · 대학등록금 ' + fmtMan(Math.min(uni, 900)) + '만 × 16.5%', artsSave + uniSave],
@@ -455,7 +456,7 @@ footer.foot a{text-decoration:underline;text-underline-offset:3px}
     var f = [];
     f.push('[총급여 ' + fmtMan(gross / 10000) + '만 원 · 자녀 ' + (kids === 3 ? '3명 이상' : kids + '명') + ' · 6세 이하 자녀 ' + kids6 + '명]');
     f.push('연금계좌: 공제대상 = min(연금저축 ' + fmtMan(pen) + ', 600) ' + fmtMan(penCap) + ' + min(IRP ' + fmtMan(irp) + ', 900 − ' + fmtMan(penCap) + ') ' + fmtMan(irpCap) + ' + ISA 추가 ' + fmtMan(isaExtra) + ' = ' + fmtMan(penCreditBase) + '만 원');
-    f.push('  × ' + (penRate * 100) + '% (지방소득세 포함) = ' + won(penSave));
+    f.push('  × ' + pct(penRate) + ' (지방소득세 포함) = ' + won(penSave));
     f.push('고향사랑기부금: ' + fmtMan(donate) + '만 원 → ' + won(donSave) + ' (10만까지 100%, 10~20만 44%, 20만 초과 16.5%)');
     f.push('월세: ' + (gross > 80000000 ? '총급여 8,000만 초과 → 0원' : 'min(' + fmtMan(rent) + ', 1,000) × ' + (rentRate * 100).toFixed(1) + '% = ' + won(rentSave)));
     f.push('교육비: min(학원비 ' + fmtMan(arts) + ', 300) + min(대학등록금 ' + fmtMan(uni) + ', 900) × 16.5% = ' + won(artsSave + uniSave));
