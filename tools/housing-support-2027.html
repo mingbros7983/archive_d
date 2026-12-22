@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4F2ED">
+<title>2027 주거지원 자격 진단 — 월세 세액공제 1400만원·보편형 임대·청년월세·버팀목 4억 | ISSUE D__</title>
+<meta name="description" content="2027년 1월부터 월세 세액공제 대상 월세 한도가 1,400만 원으로 오르고, 보편형 임대는 소득 중위 200%·자산 5억 1,000만 원까지 문을 연다. 가구원 수·나이·월소득·자산·월세·전세보증금을 넣으면 네 가지 주거지원 요건을 한 번에 진단한다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ISSUE D__">
+<meta property="og:title" content="2027 주거지원 자격 진단 — 월세 세액공제·보편형 임대·청년월세·버팀목">
+<meta property="og:description" content="내 소득·자산·월세·전세보증금으로 2027년 주거지원 4가지(월세 세액공제 1,400만 원·보편형 임대·청년월세·버팀목 전세대출)를 바로 확인합니다.">
+<link rel="icon" href="../assets/issue-icon-512.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{
+  --paper:#F4F2ED; --paper-2:#EDEAE3; --card:#FFFEFB;
+  --ink:#0F0F0E; --ink-2:#35322D; --ink-3:#6B655D; --ink-4:#9A948A;
+  --line:#D8D3C9; --line-2:#E6E2D9;
+  --signal:#B8391F; --signal-soft:#FBEAE4;
+  --blue:#1F4E8C; --blue-soft:#EAF1FA;
+  --ok:#1E6B3A; --ok-soft:#E9F4EC;
+  --sans:"Pretendard Variable",Pretendard,"Inter",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 72px}
+.topbar{max-width:760px;margin:0 auto;padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.04em;color:var(--ink-3)}
+.topbar .mark{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none;border:0}
+.topbar .mark i{display:inline-block;width:10px;height:10px;background:var(--signal);border-radius:2px}
+.topbar a{text-decoration:none;border-bottom:1px solid var(--line)}
+header.hero{padding:34px 0 22px;border-bottom:2px solid var(--ink)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.09em;color:var(--signal);text-transform:uppercase}
+h1{font-size:clamp(30px,5.2vw,44px);line-height:1.18;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--ink-2);font-size:clamp(15px,2vw,17px);margin:0;max-width:62ch}
+.lead b{font-weight:700;color:var(--ink)}
+.calc{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);box-shadow:0 1px 0 rgba(15,15,14,.03)}
+.step{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--signal);margin:0 0 12px;padding-top:3px}
+.field{margin-bottom:20px}
+.field:last-of-type{margin-bottom:0}
+.flabel{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-bottom:8px}
+.flabel small{font-weight:500;color:var(--ink-3);font-size:12.5px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg.seg3{grid-template-columns:repeat(3,1fr)}
+.seg button{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 8px;cursor:pointer;font:inherit;font-weight:700;font-size:14.5px;color:var(--ink-2);text-align:center;line-height:1.3;transition:border-color .15s,background .15s,color .15s}
+.seg button span{display:block;font-weight:500;font-size:11px;color:var(--ink-3);margin-top:2px}
+.seg button[aria-pressed="true"]{border-color:var(--signal);background:var(--signal-soft);color:var(--ink)}
+.seg button[aria-pressed="true"] span{color:var(--ink-2)}
+.seg button:focus-visible,.quick button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mini{display:block}
+.mini .ml{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);margin-bottom:5px;line-height:1.35}
+.income-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px}
+.income-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,78,140,.12)}
+input[type="number"]{border:0;outline:0;font:inherit;font-weight:700;font-size:20px;width:100%;padding:10px 0;color:var(--ink);background:transparent;min-width:0;font-variant-numeric:tabular-nums}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input.big{font-size:26px}
+.unit{font-weight:700;color:var(--ink-3);white-space:nowrap;font-size:14px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{appearance:none;border:1px dashed var(--line);background:transparent;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+.quick button:hover{border-color:var(--ink-3)}
+.hint{font-size:12.5px;color:var(--ink-3);margin:8px 0 0}
+.result{margin-top:26px;border-top:2px solid var(--ink);padding-top:22px}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.res-head h2{font-size:19px;margin:0;letter-spacing:-.01em}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px;background:var(--blue-soft);color:var(--blue)}
+.badge.on{background:var(--ok-soft);color:var(--ok)}
+.badge.off{background:var(--signal-soft);color:var(--signal)}
+.total{border:2px solid var(--ink);border-radius:14px;padding:18px 18px 16px;background:#fff;margin-bottom:12px}
+.total .tag{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-3)}
+.total .amt{font-size:clamp(34px,7vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.total .sub{font-size:13px;color:var(--ink-2)}
+.total .sub b{font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rcard{border:1px solid var(--line);border-radius:12px;padding:15px 16px 13px;background:var(--paper)}
+.rcard .tag{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ink-3)}
+.rcard .amt{font-size:clamp(22px,4.2vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:5px 0 2px;font-variant-numeric:tabular-nums}
+.rcard .meta{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.rcard .meta b{color:var(--ink-2)}
+.rcard.ok{border-color:#B9D8C3;background:#F4FAF6}
+.rcard.miss{border-color:#E3C8BF;background:#FDF6F3}
+.note{margin-top:14px;font-size:13px;line-height:1.7;border-radius:10px;padding:11px 13px;background:var(--paper)}
+.note b{font-weight:700}
+.note.warn{background:var(--signal-soft)}
+.note.ok{background:var(--ok-soft)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:top}
+th{background:var(--paper-2);font-size:12.5px;color:var(--ink-2);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td b{font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+td.zero{color:var(--ink-4)}
+td.tot,th.tot{font-weight:800;background:#FBF1EE}
+details.formula{margin-top:14px;font-size:13px;color:var(--ink-2)}
+details.formula summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.formula .fx{margin-top:8px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.7;white-space:pre-wrap}
+section.ref{margin-top:40px}
+section.ref h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+section.ref p.sub{color:var(--ink-3);font-size:14px;margin:0 0 14px}
+.legend{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.7}
+.disclaimer{margin-top:26px;font-size:12.5px;color:var(--ink-3);line-height:1.75;background:var(--paper-2);border-radius:12px;padding:14px 16px}
+.disclaimer strong{color:var(--ink-2)}
+footer.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer.foot a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){
+  .cards,.grid3,.grid2{grid-template-columns:1fr}
+  .seg{grid-template-columns:repeat(2,1fr);gap:6px}
+  .seg.seg3{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="mark" href="../index.html"><i></i>ISSUE D__ · 진단 도구</a>
+  <a href="https://issue-pick-now.tistory.com/" target="_blank" rel="noopener">issue-pick-now.tistory.com</a>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">HOUSING SUPPORT 2027 · 자격 진단</div>
+    <h1>2027 주거지원 자격 진단</h1>
+    <p class="lead">2027년 1월부터 <b>월세 세액공제 대상 월세</b>가 연 1,400만 원으로 오르고, <b>보편형 임대주택</b>은 소득 중위 200%·자산 5억 1,000만 원까지 문을 엽니다. 가구 조건과 소득·자산, 월세·전세보증금을 넣으면 네 가지 요건을 한 번에 확인해 드립니다.</p>
+  </header>
+
+  <main class="calc" aria-label="2027 주거지원 자격 진단">
+    <p class="step">STEP 1 · 가구 조건</p>
+
+    <div class="field">
+      <div class="flabel" id="lb-hh">1. 가구원 수 <small>청년월세는 1인 청년가구 기준</small></div>
+      <div class="seg" role="group" aria-labelledby="lb-hh">
+        <button type="button" data-hh="1" aria-pressed="false">1인</button>
+        <button type="button" data-hh="2" aria-pressed="false">2인</button>
+        <button type="button" data-hh="3" aria-pressed="true">3인</button>
+        <button type="button" data-hh="4" aria-pressed="false">4인 이상</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="flabel" id="lb-age">2. 나이 <small>청년 기준: 세액공제 15~34세(시행령) · 대출·월세지원 18~39세</small></div>
+      <div class="grid2">
+        <label class="mini"><span class="ml">만 나이</span><span class="income-box"><input id="age" type="number" inputmode="numeric" min="19" max="99" step="1" value="32"><span class="unit">세</span></span></label>
+        <div>
+          <div class="quick" aria-label="나이 예시" style="margin-top:0">
+            <button type="button" data-age="25">25세</button>
+            <button type="button" data-age="32">32세</button>
+            <button type="button" data-age="39">39세</button>
+            <button type="button" data-age="45">45세</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="flabel" id="lb-kids">3. 미성년 자녀 수 <small>보편형 임대 임대료 인하·거주기간 가산</small></div>
+      <div class="seg" role="group" aria-labelledby="lb-kids">
+        <button type="button" data-kids="0" aria-pressed="false">없음<span>기본 8년</span></button>
+        <button type="button" data-kids="1" aria-pressed="true">1명<span>임대료 5%p↓ · 12년</span></button>
+        <button type="button" data-kids="2" aria-pressed="false">2명<span>16년</span></button>
+        <button type="button" data-kids="3" aria-pressed="false">3명 이상<span>최대 20년</span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="flabel" id="lb-region">4. 거주 지역과 주택 보유 <small>버팀목 전세대출 보증금 기준</small></div>
+      <div class="grid2">
+        <div class="seg" role="group" aria-labelledby="lb-region">
+          <button type="button" data-region="metro" aria-pressed="true">수도권</button>
+          <button type="button" data-region="local" aria-pressed="false">지방</button>
+        </div>
+        <div class="seg" role="group" aria-label="무주택 여부">
+          <button type="button" data-house="0" aria-pressed="true">무주택</button>
+          <button type="button" data-house="1" aria-pressed="false">집 있음</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="step" style="margin-top:22px">STEP 2 · 소득과 자산</p>
+
+    <div class="field">
+      <label class="flabel" for="income">5. 가구 월소득 <small>세전 · 가구원 합산 · 만원 단위</small></label>
+      <div class="income-box">
+        <input id="income" class="big" type="number" inputmode="numeric" min="0" step="10" value="500">
+        <span class="unit">만 원</span>
+      </div>
+      <div class="quick" aria-label="월소득 예시">
+        <button type="button" data-income="250">250만</button>
+        <button type="button" data-income="500">500만</button>
+        <button type="button" data-income="700">700만</button>
+        <button type="button" data-income="900">900만</button>
+        <button type="button" data-income="1200">1,200만</button>
+      </div>
+      <p class="hint">보편형 임대 소득 기준은 2027년 중위소득 200%(1인 547만·4인 1,386만 원, 환산)입니다. 정부 발표는 2026년 기준으로 1인 513만~4인 1,299만 원입니다.</p>
+    </div>
+
+    <div class="field">
+      <label class="flabel" for="assets">6. 가구 총자산 <small>부동산·금융·자동차 합계 · 만원 단위</small></label>
+      <div class="income-box">
+        <input id="assets" class="big" type="number" inputmode="numeric" min="0" step="100" value="20000">
+        <span class="unit">만 원</span>
+      </div>
+      <div class="quick" aria-label="자산 예시">
+        <button type="button" data-assets="10000">1억</button>
+        <button type="button" data-assets="20000">2억</button>
+        <button type="button" data-assets="34500">3억 4,500만</button>
+        <button type="button" data-assets="51000">5억 1,000만</button>
+        <button type="button" data-assets="70000">7억</button>
+      </div>
+      <p class="hint">보편형 임대 자산 기준은 2026년 기준 5억 1,000만 원(4분위 평균)입니다. 기존 통합공공임대는 3분위 평균(약 3억 4,500만 원)이었습니다.</p>
+    </div>
+
+    <div class="field">
+      <label class="flabel" for="gross">7. 내 연간 총급여 <small>월세 세액공제용 · 근로자 본인 기준 · 만원 단위</small></label>
+      <div class="income-box">
+        <input id="gross" class="big" type="number" inputmode="numeric" min="0" step="100" value="4800">
+        <span class="unit">만 원</span>
+      </div>
+      <div class="quick" aria-label="총급여 예시">
+        <button type="button" data-gross="3600">3,600만</button>
+        <button type="button" data-gross="4800">4,800만</button>
+        <button type="button" data-gross="5500">5,500만</button>
+        <button type="button" data-gross="7000">7,000만</button>
+        <button type="button" data-gross="8500">8,500만</button>
+      </div>
+      <p class="hint">총급여 8,000만 원(종합소득금액 7,000만 원) 이하만 대상입니다. 5,500만 원 이하면 17%, 초과~8,000만 원 이하는 15%이며, 청년은 소득 구간과 무관하게 17%(2027~2029년 지급분)입니다.</p>
+    </div>
+
+    <p class="step" style="margin-top:22px">STEP 3 · 월세와 전세보증금</p>
+
+    <div class="field">
+      <div class="flabel">8. 월세와 전세보증금 <small>현재 내는 집 · 만원 단위</small></div>
+      <div class="grid3">
+        <label class="mini"><span class="ml">월세 (월)</span><span class="income-box"><input id="rent" type="number" inputmode="numeric" min="0" step="5" value="90"><span class="unit">만</span></span></label>
+        <label class="mini"><span class="ml">전세보증금</span><span class="income-box"><input id="deposit" type="number" inputmode="numeric" min="0" step="1000" value="20000"><span class="unit">만</span></span></label>
+        <label class="mini"><span class="ml">주변 시세 월세(선택)</span><span class="income-box"><input id="market" type="number" inputmode="numeric" min="0" step="10" value="80"><span class="unit">만</span></span></label>
+      </div>
+      <p class="hint">주변 시세 월세는 보편형 임대에 들어갈 때 예상 임대료(시세의 75~90%)를 계산하는 데만 씁니다.</p>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="res-head">
+        <h2>내 2027 주거지원 진단</h2>
+        <span class="badge" id="badge">—</span>
+      </div>
+
+      <div class="total">
+        <div class="tag">2027년 1월 이후 내는 월세 기준 — 월세 세액공제 (추정)</div>
+        <div class="amt" id="amt-total">—</div>
+        <div class="sub" id="sub-total">—</div>
+      </div>
+
+      <div class="cards">
+        <div class="rcard" id="card-univ">
+          <div class="tag">보편형 임대주택</div>
+          <div class="amt" id="amt-univ">—</div>
+          <div class="meta" id="meta-univ">—</div>
+        </div>
+        <div class="rcard" id="card-youth">
+          <div class="tag">청년월세 지원 (2027)</div>
+          <div class="amt" id="amt-youth">—</div>
+          <div class="meta" id="meta-youth">—</div>
+        </div>
+        <div class="rcard" id="card-loan">
+          <div class="tag">버팀목 전세대출</div>
+          <div class="amt" id="amt-loan">—</div>
+          <div class="meta" id="meta-loan">—</div>
+        </div>
+        <div class="rcard" id="card-lh">
+          <div class="tag">LH 공실 임대 · 주거급여</div>
+          <div class="amt" id="amt-lh">—</div>
+          <div class="meta" id="meta-lh">—</div>
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>항목</th><th>기준 · 계산</th><th style="text-align:right">결과</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="note ok" id="note-room">—</div>
+      <div class="note warn">이 결과는 2026년 12월 22일 국토교통부 발표와 조세특례제한법 개정 내용을 단순화한 <b>참고용 추정치</b>입니다. 보편형 임대는 시행령 입법예고 단계, 청년월세·LH 공실은 모집 공고 전이라 실제 신청 요건·금액·일정은 2027년 공고문과 기관 안내로 확인하세요.</div>
+
+      <details class="formula">
+        <summary>어떻게 계산했나요?</summary>
+        <div class="fx" id="formula"></div>
+      </details>
+    </div>
+  </main>
+
+  <section class="ref">
+    <h2>2027년 달라지는 주거지원 한눈에 보기</h2>
+    <p class="sub">국토교통부 2026.12.22 '국민 주거권 보장 방안' · 조세특례제한법 제95조의2(법률 제22152호, 2026.12.22 공포) 기준.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>제도</th><th>2026년</th><th>2027년</th></tr></thead>
+        <tbody>
+          <tr><th>월세 세액공제 대상 월세 한도</th><td>연 1,000만 원</td><td class="num"><b>연 1,400만 원</b> (2027.1.1. 이후 지급분)</td></tr>
+          <tr><th>월세 세액공제 공제율</th><td>15% · 총급여 5,500만 원 이하 17%</td><td class="num">15% · 5,500만 원 이하 또는 <b>청년 17%</b>(2027~2029년)</td></tr>
+          <tr><th>월세 세액공제 최대 공제액</th><td>150만 원(15%) · 170만 원(17%)</td><td class="num tot"><b>210만 원(15%) · 238만 원(17%)</b></td></tr>
+          <tr><th>보편형 임대 — 소득</th><td>통합공공임대 중위 150% 이하</td><td class="num">기준 중위소득 <b>200% 이하</b></td></tr>
+          <tr><th>보편형 임대 — 자산</th><td>3분위 평균(약 3억 4,500만 원)</td><td class="num"><b>4분위 평균 5억 1,000만 원</b> (2026년 기준)</td></tr>
+          <tr><th>보편형 임대 — 임대료·거주</th><td>—</td><td class="num">시세의 80~90%(양육 가구 75~85%) · 기본 8년, 최대 20년</td></tr>
+          <tr><th>청년월세 지원</th><td>중위 60% 이하(1인 월 154만 원)</td><td class="num"><b>중위 100% 이하(1인 월 274만 원)</b> · 월 최대 20만 원 × 24개월</td></tr>
+          <tr><th>일반 버팀목 전세대출 대상 보증금</th><td>수도권 3억 · 지방 2억 원</td><td class="num"><b>수도권 4억 · 지방 3억 원</b></td></tr>
+          <tr><th>청년 버팀목 · 청년 보증부 월세대출</th><td>보증금 3억 · 6,500만 원, 만 34세까지</td><td class="num">보증금 <b>4억 · 1억 원</b>, <b>만 39세 이하</b></td></tr>
+          <tr><th>LH 공실 공적임대</th><td>—</td><td class="num">3개월 이상 공실 <b>약 5만 7,000가구</b> 소득·자산 기준 한시 면제</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">※ 2027년 1~2월 연말정산(2026년 귀속)에는 종전 1,000만 원 한도가 그대로 적용됩니다. 청년의 나이 기준(정부안 15~34세, 군 복무 기간 최대 6년 가산)은 시행령 개정으로 확정됩니다.</p>
+
+    <h2 style="margin-top:28px">월세 세액공제 — 월세별 공제액 (2026년 지급분 vs 2027년 지급분)</h2>
+    <p class="sub">2027년 1월 1일 이후 지급분부터 한도 1,400만 원 · 청년 17% 적용.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>월 월세</th><th>연간 월세</th><th>2026년 (17%)</th><th>2027년 (17%)</th><th>2027년 (15%)</th></tr></thead>
+        <tbody>
+          <tr><th>70만 원</th><td class="num">840만 원</td><td class="num">142만 8,000원</td><td class="num">142만 8,000원</td><td class="num">126만 원</td></tr>
+          <tr><th>100만 원</th><td class="num">1,200만 원</td><td class="num">170만 원</td><td class="num"><b>204만 원</b></td><td class="num">180만 원</td></tr>
+          <tr><td class="tot">120만 원</td><td class="num tot">1,440만 원</td><td class="num">170만 원</td><td class="num tot"><b>238만 원</b></td><td class="num tot">210만 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">※ 지방소득세 포함 시 세액공제액의 10%가 더해집니다(170만 → 187만, 238만 → 261만 8,000원). 세액공제는 산출세액 안에서만 적용됩니다.</p>
+
+    <h2 style="margin-top:28px">보편형 임대 — 가구원 수별 소득 상한(중위 200%)</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>가구원 수</th><th>2026년 중위소득 기준 (정부 발표)</th><th>2027년 중위소득 기준 (환산·계산값)</th><th>자산 상한</th></tr></thead>
+        <tbody>
+          <tr><th>1인</th><td class="num">월 513만 원 (연 6,567만)</td><td class="num">월 547만 2,084원</td><td class="num">5억 1,000만 원</td></tr>
+          <tr><th>2인</th><td class="num">월 840만 원 (연 1억 754만)</td><td class="num">월 896만 1,290원</td><td class="num">5억 1,000만 원</td></tr>
+          <tr><th>3인</th><td class="num">월 1,072만 원 (연 1억 3,723만)</td><td class="num">월 1,143만 6,182원</td><td class="num">5억 1,000만 원</td></tr>
+          <tr><th>4인</th><td class="num">월 1,299만 원 (연 1억 6,632만)</td><td class="num">월 1,385만 9,770원</td><td class="num">5억 1,000만 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">※ 2027년 기준 중위소득은 보건복지부 고시 제2026-157호(2026년 대비 6.7% 인상)를 200%로 환산한 값이고, 2026년 기준 금액은 국토교통부 발표 표입니다. 실제 모집 기준은 2027년 공고문에서 확인하세요. 자산 기준 5억 1,000만 원은 2026년 기준입니다.</p>
+  </section>
+
+  <div class="disclaimer">
+    <strong>참고용 진단 도구입니다.</strong> 2026년 12월 22일 국토교통부 '국민 주거권 보장 방안', 조세특례제한법 제95조의2(법률 제22152호)·부칙 제55조, 보건복지부 고시 제2026-157호를 바탕으로 한 <b>단순화한 추정</b>입니다. 보편형 임대는 공공주택 특별법 시행령 개정안 입법예고(2026.12.3~2027.1.13) 단계이고, 청년월세 지원·LH 공실 임대·전세대출 확대는 2027년 모집 공고와 기금 요건을 확인해야 합니다. 실제 자격과 금액은 공고문·국세청·국토교통부·LH·은행 안내가 우선합니다.
+  </div>
+
+  <footer class="foot">
+    <span>ISSUE D__ · 2027 주거지원 자격 진단 · 2026.12.22 기준</span>
+    <a href="https://issue-pick-now.tistory.com/" target="_blank" rel="noopener">issue-pick-now.tistory.com</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+
+  // 2027년 기준 중위소득 (월, 만 원 단위) — 보건복지부고시 제2026-157호
+  var MEDIAN27 = { 1: 273.6042, 2: 448.0645, 3: 571.8091, 4: 692.9885 };
+  // 2026년 기준 중위소득 (월, 만 원)
+  var MEDIAN26 = { 1: 256.4238, 2: 419.9292, 3: 535.9036, 4: 649.4738 };
+  var ASSET_LIMIT = 51000; // 만 원, 2026년 기준 4분위 평균
+
+  var state = { hh: 3, age: 32, kids: 1, region: 'metro', house: 0 };
+
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  // m: 만 원 단위 숫자 → "183만 6,000원"
+  function won(m){
+    var w = Math.round(m * 10000);
+    if (w <= 0) return '0원';
+    return w.toLocaleString('ko-KR') + '원';
+  }
+  function manStr(m){
+    // 만 원 숫자 → "1,144만 원" (소수 한 자리까지)
+    var r = Math.round(m * 10) / 10;
+    var s = (Math.abs(r - Math.round(r)) < 0.05) ? fmt(Math.round(r)) : fmt(Math.floor(r)) + '.' + String(Math.round((r - Math.floor(r)) * 10));
+    return s + '만 원';
+  }
+  function pct(x){ return (Math.round(x * 1000) / 10) + '%'; }
+
+  function creditFor(y, gross, age, monthlyRent, eligible){
+    if (!eligible) return 0;
+    var cap = (y === 2027) ? 1400 : 1000;
+    var base = Math.min(monthlyRent * 12, cap);
+    var rate;
+    if (gross <= 5500) rate = 0.17;
+    else if (y === 2027 && age >= 15 && age <= 34) rate = 0.17;
+    else rate = 0.15;
+    return base * rate; // 만 원
+  }
+
+  function render(){
+    var age = num('age');
+    var income = num('income');     // 만 원 / 월
+    var assets = num('assets');     // 만 원
+    var gross = num('gross');       // 만 원 / 연
+    var rent = num('rent');         // 만 원 / 월
+    var deposit = num('deposit');   // 만 원
+    var market = num('market');     // 만 원 / 월
+
+    var hh = state.hh;               // 1..4 (4 = 4인 이상)
+    var kids = state.kids;           // 0..3
+    var metro = state.region === 'metro';
+    var noHouse = state.house === 0;
+
+    // ---- 1. 월세 세액공제 ----
+    var rentEligible = noHouse && gross > 0 && gross <= 8000;
+    var c26 = creditFor(2026, gross, age, rent, rentEligible);
+    var c27 = creditFor(2027, gross, age, rent, rentEligible);
+    var rate27 = 0;
+    if (rentEligible) {
+      if (gross <= 5500) rate27 = 17;
+      else if (age >= 15 && age <= 34) rate27 = 17;
+      else rate27 = 15;
+    }
+    var annualRent = rent * 12;
+
+    // ---- 2. 보편형 임대 ----
+    var limit27 = MEDIAN27[hh] * 2;          // 만 원/월
+    var limit26 = MEDIAN26[hh] * 2;
+    var incomeOk = income <= limit27;
+    var assetOk = assets <= ASSET_LIMIT;
+    var univOk = noHouse && incomeOk && assetOk;
+    var sharePct = MEDIAN27[hh] > 0 ? income / MEDIAN27[hh] * 100 : 0;
+    var rentRate = sharePct <= 100 ? 80 : (sharePct <= 150 ? 85 : 90);
+    if (kids > 0) rentRate -= 5;
+    var estRent = market * rentRate / 100;
+    var stayYears = Math.min(20, 8 + 4 * kids);
+
+    // ---- 3. 청년월세 지원 ----
+    var youthAge = age >= 18 && age <= 37;
+    var youthIncomeOk = income <= MEDIAN27[1]; // 2027년 1인 기준 중위 100% (273.6만 원)
+    var youthOk = hh === 1 && noHouse && youthAge && youthIncomeOk;
+    var youthMonthly = Math.min(20, rent);
+    var youthTotal = youthMonthly * 24;
+
+    // ---- 4. 버팀목 전세대출 ----
+    var youthLoanAge = age >= 19 && age <= 39;
+    var generalLimit = metro ? 40000 : 30000;
+    var oldGeneralLimit = metro ? 30000 : 20000;
+    var loanType = null; // 'youth' | 'general' | null
+    if (noHouse) {
+      if (youthLoanAge && deposit > 0 && deposit <= 40000) loanType = 'youth';
+      else if (deposit > 0 && deposit <= generalLimit) loanType = 'general';
+    }
+    var loanOk = loanType !== null;
+
+    // ---- top ----
+    var badge = $('badge');
+    badge.textContent = hh + '인 가구 · 월소득 ' + manStr(income) + ' · 만 ' + age + '세';
+    badge.className = 'badge' + (rentEligible ? ' on' : ' off');
+
+    if (rentEligible) {
+      $('amt-total').textContent = won(c27);
+      var diff = c27 - c26;
+      $('sub-total').innerHTML = '2026년 지급분 <b>' + won(c26) + '</b> → 2027년 지급분 <b>' + won(c27) + '</b>' +
+        (diff > 0 ? ' · <b>+' + won(diff) + '</b>' : ' · 한도 변화 없음') +
+        ' (공제율 ' + rate27 + '%, 대상 월세 ' + manStr(Math.min(annualRent, 1400)) + ')';
+    } else {
+      $('amt-total').textContent = '해당 없음';
+      var why = !noHouse ? '유주택 세대는 월세 세액공제 대상이 아닙니다.' : (gross > 8000 ? '총급여 8,000만 원을 넘으면 월세 세액공제 대상이 아닙니다.' : '총급여를 입력하면 계산합니다.');
+      $('sub-total').textContent = why;
+    }
+
+    // ---- card: 보편형 임대 ----
+    var cu = $('card-univ');
+    cu.className = 'rcard' + (univOk ? ' ok' : ' miss');
+    if (univOk) {
+      $('amt-univ').textContent = '요건 충족';
+      $('meta-univ').innerHTML = hh + '인 소득 상한 <b>' + manStr(limit27) + '</b>(2027 환산) 이하 · 자산 5억 1,000만 원 이하.<br>예상 임대료율 <b>시세의 ' + rentRate + '%</b>' +
+        (market > 0 ? ' (월 ' + manStr(estRent) + ')' : '') + ' · 최대 <b>' + stayYears + '년</b> 거주';
+    } else {
+      var reasons = [];
+      if (!noHouse) reasons.push('유주택');
+      if (!incomeOk) reasons.push('소득 초과');
+      if (!assetOk) reasons.push('자산 초과');
+      $('amt-univ').textContent = reasons.join(' · ') + '로 제외';
+      $('meta-univ').innerHTML = hh + '인 소득 상한 <b>' + manStr(limit27) + '</b>(2027 환산, 정부 발표 2026 기준 ' + manStr(limit26) + ') · 자산 5억 1,000만 원 이하';
+    }
+
+    // ---- card: 청년월세 ----
+    var cy = $('card-youth');
+    cy.className = 'rcard' + (youthOk ? ' ok' : '');
+    if (youthOk) {
+      $('amt-youth').textContent = '최대 ' + won(youthTotal);
+      $('meta-youth').innerHTML = '월 ' + manStr(youthMonthly) + ' × 24개월 (실제 내는 월세 범위)<br>1인 청년가구 월소득 <b>274만 원 이하</b> 충족';
+    } else {
+      $('amt-youth').textContent = '해당 없음';
+      var ywhy = hh !== 1 ? '청년월세는 1인 청년가구 기준입니다.' : (!noHouse ? '무주택 청년만 받을 수 있습니다.' : (!youthAge ? '2027년 지원 연령(만 18~37세) 밖입니다.' : '1인 가구 월소득 274만 원을 넘습니다.'));
+      $('meta-youth').textContent = ywhy;
+    }
+
+    // ---- card: 버팀목 ----
+    var cl = $('card-loan');
+    cl.className = 'rcard' + (loanOk ? ' ok' : ' miss');
+    if (loanOk) {
+      $('amt-loan').textContent = loanType === 'youth' ? '청년 대출 가능' : '일반 버팀목 가능';
+      $('meta-loan').innerHTML = (loanType === 'youth' ? '보증금 <b>4억 원 이하</b> · <b>만 39세 이하</b>' : (metro ? '수도권' : '지방') + ' 보증금 <b>' + (metro ? '4억' : '3억') + ' 원 이하</b>') +
+        '<br>입력 보증금 ' + manStr(deposit) + ' · 대출 한도는 현행 유지';
+    } else {
+      $('amt-loan').textContent = '보증금 초과';
+      $('meta-loan').innerHTML = '2027년 일반 버팀목 대상 보증금은 ' + (metro ? '수도권 4억' : '지방 3억') + ' 원, 청년 버팀목은 4억 원 이하입니다.<br>입력 보증금 ' + manStr(deposit);
+    }
+
+    // ---- card: LH 공실 ----
+    var clh = $('card-lh');
+    clh.className = 'rcard' + (noHouse ? ' ok' : '');
+    if (noHouse) {
+      $('amt-lh').textContent = '무주택자 신청 가능';
+      $('meta-lh').innerHTML = '3개월 이상 빈 LH 공적임대 <b>약 5만 7,000가구</b>는 소득·자산 기준 한시 면제.<br>주거급여는 중위 48% → 50%까지 확대(181만 1,000가구)';
+    } else {
+      $('amt-lh').textContent = '무주택자 대상';
+      $('meta-lh').textContent = 'LH 공실 임대는 무주택자에게 공급합니다.';
+    }
+
+    // ---- rows ----
+    var rows = [];
+    if (rentEligible) {
+      rows.push(['월세 세액공제 (2026년 지급분)', 'min(연 월세 ' + manStr(annualRent) + ', 1,000만) × ' + (gross <= 5500 ? '17%' : '15%'), won(c26)]);
+      rows.push(['월세 세액공제 (2027년 지급분)', 'min(연 월세 ' + manStr(annualRent) + ', 1,400만) × ' + rate27 + '%' + (gross > 5500 && age >= 15 && age <= 34 ? ' (청년 17%)' : ''), won(c27)]);
+    } else {
+      rows.push(['월세 세액공제', !noHouse ? '유주택 — 대상 아님' : '총급여 ' + manStr(gross) + ' — 8,000만 원 초과로 대상 아님', '0원']);
+    }
+    rows.push(['보편형 임대 — 소득', hh + '인 상한 ' + manStr(limit27) + ' (2027 환산) · 내 월소득 ' + manStr(income) + ' · 중위 ' + Math.round(sharePct) + '%', incomeOk ? '충족' : '초과']);
+    rows.push(['보편형 임대 — 자산', '상한 5억 1,000만 원(2026 기준) · 내 자산 ' + manStr(assets), assetOk ? '충족' : '초과']);
+    rows.push(['보편형 임대 — 예상 임대료', '시세 ' + manStr(market) + ' × ' + rentRate + '% (소득 ' + (sharePct <= 100 ? '100% 이하 80%' : sharePct <= 150 ? '100~150% 85%' : '150% 초과 90%') + (kids > 0 ? ', 양육 -5%p' : '') + ')', market > 0 ? '월 ' + manStr(estRent) : '—']);
+    rows.push(['청년월세 지원 (2027)', '1인 청년가구 ' + (youthAge ? '만 18~37세 충족' : '연령 밖') + ' · 월소득 ' + manStr(income) + ' vs 274만 원', youthOk ? '월 ' + manStr(youthMonthly) + ' × 24개월' : '해당 없음']);
+    rows.push(['버팀목 전세대출', (loanType === 'youth' ? '청년 트랙(만 39세 이하·보증금 4억 이하)' : (loanType === 'general' ? (metro ? '수도권' : '지방') + ' 일반 트랙 보증금 ' + (metro ? '4억' : '3억') + ' 원 이하' : '대상 주택 보증금 초과')) + ' · 입력 ' + manStr(deposit), loanOk ? '대상 주택 충족' : '초과']);
+
+    var html = '';
+    rows.forEach(function(r){
+      html += '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td><td class="num">' + r[2] + '</td></tr>';
+    });
+    $('rows').innerHTML = html;
+
+    // ---- note ----
+    var notes = [];
+    if (rentEligible) {
+      if (annualRent > 1000 && annualRent <= 1400) notes.push('연 월세가 1,000만 원을 넘어 2027년 1월 지급분부터 새 한도(1,400만 원)의 혜택이 붙습니다.');
+      if (annualRent > 1400) notes.push('연 월세 ' + manStr(annualRent) + ' 중 1,400만 원까지 공제 대상이며, 초과분은 다음 해로 이월되지 않습니다.');
+      if (annualRent <= 1000) notes.push('연 월세가 1,000만 원 이하라 한도가 올라도 공제액은 그대로입니다. 2027년 1월 지급분부터 공제율만 새 규정이 적용됩니다.');
+      if (gross > 5500 && age <= 34) notes.push('총급여 5,500만 원 초과~8,000만 원 구간 청년은 2027~2029년 지급분에 한해 17%가 적용됩니다(나이 기준은 시행령 확정).');
+      notes.push('2026년 연말정산(2027년 1~2월)에는 지금처럼 1,000만 원 한도가 적용됩니다.');
+    } else {
+      notes.push('월세 세액공제는 12월 31일 현재 세대 전원 무주택, 총급여 8,000만 원 이하(종합소득금액 7,000만 원 초과 제외), 세대주 요건을 모두 갖춰야 받을 수 있습니다.');
+    }
+    if (univOk) {
+      notes.push('보편형 임대는 2027년 3만 가구가 먼저 공급되고, 시행령 입법예고(의견 제출 2027년 1월 13일까지) 뒤 모집 공고가 나옵니다.');
+    } else if (noHouse) {
+      notes.push('보편형 임대는 소득(2027 환산 200%)과 자산(5억 1,000만 원)을 함께 봅니다. 경계선이라면 2027년 모집 공고의 최신 기준을 확인하세요.');
+    }
+    $('note-room').innerHTML = notes.join(' ');
+
+    // ---- formula ----
+    var f = [];
+    f.push('[' + hh + '인 가구 · 만 ' + age + '세 · 미성년 자녀 ' + kids + '명 · ' + (metro ? '수도권' : '지방') + ' · ' + (noHouse ? '무주택' : '유주택') + ']');
+    f.push('월세 세액공제(2026): ' + (rentEligible ? 'min(' + (rent * 12) + ', 1,000) × ' + (gross <= 5500 ? 17 : 15) + '% = ' + c26 + '만 원' : '대상 아님'));
+    f.push('월세 세액공제(2027): ' + (rentEligible ? 'min(' + (rent * 12) + ', 1,400) × ' + rate27 + '% = ' + c27 + '만 원' : '대상 아님'));
+    f.push('보편형 임대: 중위소득 200% = 2027년 ' + MEDIAN27[hh] + '만 × 2 = ' + limit27 + '만 원 (2026년 ' + MEDIAN26[hh] + '만 × 2 = ' + limit26 + '만 원) / 내 월소득 ' + income + '만 원 → ' + (incomeOk ? '충족' : '초과') + ' / 자산 ' + assets + '만 원 vs 51,000만 원 → ' + (assetOk ? '충족' : '초과'));
+    f.push('  임대료율: 중위 ' + Math.round(sharePct) + '% → ' + (sharePct <= 100 ? '80%' : sharePct <= 150 ? '85%' : '90%') + (kids > 0 ? ' - 5%p(양육)' : '') + ' = ' + rentRate + '% → 예상 월세 ' + estRent.toFixed(1) + '만 원');
+    f.push('  거주기간: 8년 + 4년 × ' + kids + ' = ' + stayYears + '년 (최대 20년)');
+    f.push('청년월세: 1인 가구 ' + (hh === 1 ? 'O' : 'X') + ' · 무주택 ' + (noHouse ? 'O' : 'X') + ' · 만 18~37세 ' + (youthAge ? 'O' : 'X') + ' · 월소득 ' + income + '만 원 ≤ ' + MEDIAN27[1].toFixed(1) + '만 원 ' + (youthIncomeOk ? 'O' : 'X') + ' → 월 ' + youthMonthly + '만 원 × 24개월 = ' + youthTotal + '만 원');
+    f.push('버팀목: ' + (metro ? '수도권 4억 원' : '지방 3억 원') + ' 이하(일반) · 청년(만 19~39세)은 4억 원 이하 → 입력 보증금 ' + deposit + '만 원 · ' + (loanType === 'youth' ? '청년 트랙' : loanType === 'general' ? '일반 트랙' : '대상 초과'));
+    f.push('');
+    f.push('※ 금액은 만 원 단위 입력값과 발표 기준을 단순화한 추정입니다. 실제 수급·공제는 국세청·국토교통부·LH·은행 확인이 필요합니다.');
+    $('formula').textContent = f.join('\n');
+
+    // keep seg pressed state
+    state.age = age;
+  }
+
+  function setSeg(attr, value){
+    document.querySelectorAll('[' + attr + ']').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute(attr) === String(value) ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('[data-hh]').forEach(function(b){ b.addEventListener('click', function(){ state.hh = Number(b.dataset.hh); setSeg('data-hh', b.dataset.hh); render(); }); });
+  document.querySelectorAll('[data-kids]').forEach(function(b){ b.addEventListener('click', function(){ state.kids = Number(b.dataset.kids); setSeg('data-kids', b.dataset.kids); render(); }); });
+  document.querySelectorAll('[data-region]').forEach(function(b){ b.addEventListener('click', function(){ state.region = b.dataset.region; setSeg('data-region', b.dataset.region); render(); }); });
+  document.querySelectorAll('[data-house]').forEach(function(b){ b.addEventListener('click', function(){ state.house = Number(b.dataset.house); setSeg('data-house', b.dataset.house); render(); }); });
+
+  document.querySelectorAll('[data-age]').forEach(function(b){ b.addEventListener('click', function(){ $('age').value = b.dataset.age; render(); }); });
+  document.querySelectorAll('[data-income]').forEach(function(b){ b.addEventListener('click', function(){ $('income').value = b.dataset.income; render(); }); });
+  document.querySelectorAll('[data-assets]').forEach(function(b){ b.addEventListener('click', function(){ $('assets').value = b.dataset.assets; render(); }); });
+  document.querySelectorAll('[data-gross]').forEach(function(b){ b.addEventListener('click', function(){ $('gross').value = b.dataset.gross; render(); }); });
+
+  ['age','income','assets','gross','rent','deposit','market'].forEach(function(id){
+    $(id).addEventListener('input', render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
