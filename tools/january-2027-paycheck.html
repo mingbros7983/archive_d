@@ -379,7 +379,7 @@ footer.foot a{text-decoration:underline;text-underline-offset:3px}
     b.textContent = ok ? '2027년 최저임금 충족' : '2027년 최저임금 미달';
     b.className = 'badge ' + (ok ? 'on' : 'off');
     var d = '';
-    d += '2027년 최저임금 시급 <b>' + MIN_WAGE_2027.toLocaleString('ko-KR') + '원</b> · 월 환산 <b>' + MIN_MONTH_2027.toLocaleString('ko-KR') + '원</b>(209시간) · 2026년 ' + MIN_WAGE_2026.toLocaleString('ko-KR') + '원 / ' + MIN_MONTH_2026.toLocaleString('ko-KR') + '원보다 월 ' + (MIN_MONTH_2027 - MIN_MONTH_2026).toLocaleString('ko-KR') + '원 인상.<br>';
+    d += '2027년 최저임금 시급 <b>' + MIN_WAGE_2027.toLocaleString('ko-KR') + '원</b> · 월 환산 <b>' + MIN_MONTH_2027.toLocaleString('ko-KR') + '원</b>(209시간). 2026년(시급 ' + MIN_WAGE_2026.toLocaleString('ko-KR') + '원·월 ' + MIN_MONTH_2026.toLocaleString('ko-KR') + '원)보다 월 ' + (MIN_MONTH_2027 - MIN_MONTH_2026).toLocaleString('ko-KR') + '원 인상.<br>';
     if (ok) {
       d += '이 월급은 최저임금 월 환산액보다 ' + Math.max(0, state.gross - MIN_MONTH_2027).toLocaleString('ko-KR') + '원 높습니다. (시급 기준 +' + Math.round(hourly - MIN_WAGE_2027).toLocaleString('ko-KR') + '원)';
     } else {
