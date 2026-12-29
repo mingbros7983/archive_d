@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4F2ED">
+<title>2027 소득세 과표·식대 비과세 절감 계산기 — 식대 25만원·과표구간 상향 | ISSUE D__</title>
+<meta name="description" content="2026년 12월 29일 정부가 발표한 소득세 과표구간 상향(6% 1,500만 원·15% 5,300만 원)과 식대 비과세 월 25만 원 인상으로 내 세금이 얼마나 줄어드는지 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ISSUE D__">
+<meta property="og:title" content="2027 소득세 과표·식대 비과세 절감 계산기">
+<meta property="og:description" content="과세표준과 월 식대를 넣으면 과표구간 상향·식대 비과세로 줄어드는 세금을 한 번에 계산합니다.">
+<link rel="icon" href="../assets/issue-icon-512.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{
+  --paper:#F4F2ED; --paper-2:#EDEAE3; --card:#FFFEFB;
+  --ink:#0F0F0E; --ink-2:#35322D; --ink-3:#6B655D; --ink-4:#9A948A;
+  --line:#D8D3C9; --line-2:#E6E2D9;
+  --signal:#B8391F; --signal-soft:#FBEAE4;
+  --blue:#1F4E8C; --blue-soft:#EAF1FA;
+  --ok:#1E6B3A; --ok-soft:#E9F4EC;
+  --sans:"Pretendard Variable",Pretendard,"Inter",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
+.topbar{max-width:760px;margin:0 auto;padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.04em;color:var(--ink-3)}
+.topbar .mark{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none}
+.topbar .mark i{display:inline-block;width:10px;height:10px;background:var(--signal);border-radius:2px}
+.topbar span{font-variant-numeric:tabular-nums}
+header.hero{padding:30px 0 20px;border-bottom:2px solid var(--ink)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.09em;color:var(--signal);text-transform:uppercase}
+h1{font-size:clamp(28px,5.2vw,40px);line-height:1.22;letter-spacing:-.02em;margin:10px 0 12px;font-weight:800}
+.lead{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.7}
+.lead b{font-weight:700;border-bottom:2px solid var(--signal-soft)}
+p.step{margin:30px 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+.step-desc{margin:0 0 14px;font-size:14px;color:var(--ink-3)}
+.field{padding:14px 0 6px}
+.flabel{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.flabel label{font-weight:700;font-size:15px}
+.flabel small{color:var(--ink-4);font-size:12.5px;text-align:right}
+.money{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px 14px}
+.money:focus-within{border-color:var(--ink)}
+.money input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:700 26px/1.3 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;padding:6px 0}
+.money span{font-weight:700;color:var(--ink-3);font-size:15px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:5px 12px;font:600 13px/1.4 var(--sans);cursor:pointer}
+.quick button:hover{border-color:var(--ink)}
+.quick button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.estimate{margin-top:10px;padding:14px;border:1px dashed var(--line);border-radius:12px;background:var(--paper-2)}
+.estimate .row{display:flex;gap:8px;align-items:center}
+.estimate .row .money{flex:1;border-color:transparent;padding:2px 12px}
+.estimate .row .money input{font-size:21px}
+.estimate .row button{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font:700 14px/1.3 var(--sans);cursor:pointer;white-space:nowrap}
+.estimate small{display:block;margin-top:8px;color:var(--ink-3);font-size:12.5px;line-height:1.55}
+.result{margin-top:26px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px 18px 16px}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.res-head strong{font-size:12.5px;letter-spacing:.08em;color:var(--ink-3)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--signal-soft);color:var(--signal)}
+.total{padding:12px 0 16px;border-bottom:1px solid var(--line-2)}
+.total .tag{font-size:13px;font-weight:700;color:var(--ink-3)}
+.total .amt{font-size:clamp(38px,8vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.total .amt small{font-size:.45em;font-weight:700;margin-left:4px}
+.total .sub{font-size:14px;color:var(--ink-2)}
+.total .sub b{color:var(--signal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.rcard .tag{font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.rcard .amt{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rcard .amt small{font-size:.5em;font-weight:700}
+.rcard .meta{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.rcard .meta b{color:var(--ink)}
+.tablewrap{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line-2);text-align:left}
+th{font-size:12px;color:var(--ink-3);font-weight:700;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.tot{font-weight:800}
+tr.hl td{background:var(--ok-soft);font-weight:700}
+.note{margin-top:14px;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.note b{color:var(--ink-2)}
+.formula{margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+.formula summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
+.fx{margin-top:8px;padding:10px 12px;background:var(--paper-2);border-radius:8px;font-family:var(--mono);font-size:12px;line-height:1.7;white-space:pre-wrap}
+section.ref{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+section.ref h2{font-size:14px;margin:0 0 4px;letter-spacing:.02em}
+section.ref .sub{font-size:12.5px;color:var(--ink-3);margin:0 0 10px}
+section.ref ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+section.ref a{color:var(--blue)}
+.disclaimer{margin-top:20px;padding:12px 14px;background:var(--signal-soft);border-radius:10px;font-size:12.5px;line-height:1.6;color:#5B2A1A}
+.disclaimer b{color:var(--signal)}
+footer.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-4);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:520px){.cards{grid-template-columns:1fr 1fr}.rcard .amt{font-size:22px}.flabel{flex-direction:column;gap:2px}.flabel small{text-align:left}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="mark" href="../index.html"><i></i>ISSUE D__ · 계산 도구</a>
+  <span>2026.12.29 발표안 기준</span>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">WAGE TAX CUT 2027 · 계산기</div>
+    <h1>내 세금, 얼마나 줄어드나</h1>
+    <p class="lead">2026년 12월 29일 정부가 <b>소득세 과표구간 상향</b>(6% 구간 1,500만 원·15% 구간 5,300만 원)과 <b>식대 비과세 월 25만 원</b>을 추진한다고 발표했습니다. 내 과세표준과 월 식대를 넣으면 지방소득세를 포함해 1년에 얼마가 줄어드는지 계산합니다.</p>
+  </header>
+
+  <main class="calc" aria-label="2027 소득세 과표·식대 비과세 절감 계산기">
+    <p class="step">STEP 1 · 내 과세표준 넣기</p>
+    <p class="step-desc">과세표준은 연봉이 아니라, 연봉에서 근로소득공제·인적공제·국민연금·신용카드 공제 등을 뺀 <b>세금을 매기는 기준 금액</b>입니다. 작년 근로소득 원천징수영수증(또는 연말정산 결과)의 ‘과세표준’ 칸에 있습니다.</p>
+    <div class="field">
+      <div class="flabel"><label for="in-base">과세표준 (연)</label><small>원천징수영수증의 과세표준 · 모르면 아래에서 간이 추정</small></div>
+      <div class="money"><input id="in-base" type="text" inputmode="numeric" value="3,000" autocomplete="off"><span>만 원</span></div>
+      <div class="quick" aria-label="과세표준 빠른 선택">
+        <button type="button" data-base="1500">1,500만 원</button>
+        <button type="button" data-base="3000" class="on">3,000만 원</button>
+        <button type="button" data-base="5000">5,000만 원</button>
+        <button type="button" data-base="8500">8,500만 원</button>
+      </div>
+      <div class="estimate">
+        <div class="row">
+          <div class="money"><input id="in-gross" type="text" inputmode="numeric" value="5,000" autocomplete="off" aria-label="총급여"><span>만 원</span></div>
+          <button type="button" id="btn-est">총급여로 간이 추정 →</button>
+        </div>
+        <small>총급여만 알 때: 근로소득공제와 본인 기본공제(150만 원)만 빼고 추정합니다. 국민연금·건강보험료·신용카드 등 다른 공제는 반영하지 않아 실제 과세표준보다 높게 나옵니다.</small>
+      </div>
+    </div>
+
+    <p class="step">STEP 2 · 월 식대 넣기</p>
+    <p class="step-desc">회사가 식사를 제공하지 않고 <b>급여로 따로 주는 식대</b>에만 적용됩니다. 급여명세서 식대 칸 금액을 넣으세요. 구내식당·도시락을 무료로 받으면 해당하지 않습니다.</p>
+    <div class="field">
+      <div class="flabel"><label for="in-meal">월 식대</label><small>현행 비과세 한도 20만 원 → 25만 원</small></div>
+      <div class="money"><input id="in-meal" type="text" inputmode="numeric" value="25" autocomplete="off"><span>만 원</span></div>
+      <div class="quick" aria-label="식대 빠른 선택">
+        <button type="button" data-meal="0">없음</button>
+        <button type="button" data-meal="20">20만 원</button>
+        <button type="button" data-meal="25" class="on">25만 원</button>
+        <button type="button" data-meal="30">30만 원</button>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="res-head">
+        <strong>계산 결과</strong>
+        <span class="badge" id="res-badge">과세표준 3,000만 원 · 식대 25만 원</span>
+      </div>
+      <div class="total">
+        <div class="tag">1년에 줄어드는 세금 (지방소득세 포함)</div>
+        <div class="amt" id="total-amt">198,000<small>원</small></div>
+        <div class="sub" id="total-sub">과표구간 상향 <b>99,000원</b> + 식대 비과세 <b>99,000원</b> · 월 약 16,500원</div>
+      </div>
+      <div class="cards">
+        <div class="rcard">
+          <div class="tag">① 소득세 과표구간 상향</div>
+          <div class="amt" id="card-base">99,000<small>원</small></div>
+          <div class="meta" id="card-base-meta">산출세액 356.4만 → 346.5만 원</div>
+        </div>
+        <div class="rcard">
+          <div class="tag">② 식대 비과세 25만 원</div>
+          <div class="amt" id="card-meal">99,000<small>원</small></div>
+          <div class="meta" id="card-meal-meta">추가 비과세 연 60만 원 × 15%</div>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>구분</th><th class="num">현행</th><th class="num">개편 후</th><th class="num">차이</th></tr></thead>
+          <tbody>
+            <tr><td>과세표준</td><td class="num" id="t-b0">3,000만 원</td><td class="num" id="t-b1">3,000만 원</td><td class="num" id="t-bd">0</td></tr>
+            <tr><td>산출세액 (소득세)</td><td class="num" id="t-s0">324.0만 원</td><td class="num" id="t-s1">315.0만 원</td><td class="num" id="t-sd">−9.0만 원</td></tr>
+            <tr><td>지방소득세 포함</td><td class="num" id="t-l0">356.4만 원</td><td class="num" id="t-l1">346.5만 원</td><td class="num" id="t-ld">−9.9만 원</td></tr>
+            <tr><td>식대 추가 비과세 (연)</td><td class="num">0</td><td class="num" id="t-m1">60만 원</td><td class="num" id="t-md">+60만 원</td></tr>
+            <tr class="hl"><td>절감액 합계 (지방세 포함)</td><td class="num">—</td><td class="num">—</td><td class="num" id="t-tot">−19.8만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" id="note-base">
+        <b>읽는 법.</b> 산출세액은 과세표준에 세율표를 적용한 금액으로, 세액공제·감면을 빼기 전입니다. 식대 비과세 절감액은 추가로 비과세되는 금액에 내 과세표준의 한계세율을 곱해 단순 계산했습니다.
+      </div>
+      <details class="formula">
+        <summary>계산식 보기</summary>
+        <div class="fx" id="fx"></div>
+      </details>
+    </div>
+  </main>
+
+  <section class="ref">
+    <h2>근거와 기준</h2>
+    <p class="sub">2026년 12월 29일 재정경제부·청와대 발표와 현행 법령 기준입니다.</p>
+    <ul>
+      <li>재정경제부·청와대, 「월급방위대」 1호 과제 발표 (2026.12.29) — <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978926" target="_blank" rel="noopener">정책브리핑 보도자료</a></li>
+      <li>현행 과세표준 세율 8구간 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7873&mi=2227" target="_blank" rel="noopener">국세청 ‘세율’ 안내</a></li>
+      <li>현행 식대 비과세 월 20만 원 — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95/%EC%A0%9C12%EC%A1%B0" target="_blank" rel="noopener">소득세법 제12조 제3호 러목</a></li>
+      <li>근로소득공제 구간 — <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7871" target="_blank" rel="noopener">국세청 ‘근로소득금액’ 안내</a></li>
+    </ul>
+  </section>
+
+  <div class="disclaimer">
+    <b>발표안 기준입니다.</b> 과표구간과 식대 비과세 한도는 2026년 12월 29일 정부 발표안이며, 소득세법 개정안이 국회를 통과해야 확정됩니다. 과표 조정은 2027년 소득분(2028년 초 연말정산)부터, 식대 비과세는 2027년 지급분부터 적용 계획입니다. 실제 세금은 부양가족·세액공제·감면에 따라 달라질 수 있습니다.
+  </div>
+
+  <footer class="foot">
+    <span>ISSUE D__ · 생활 · 금융 · 정책 계산 도구</span>
+    <span>2026.12.29 기준</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var OLD=[[1400,.06],[5000,.15],[8800,.24],[15000,.35],[30000,.38],[50000,.40],[100000,.42],[Infinity,.45]];
+  var NEW=[[1500,.06],[5300,.15],[8800,.24],[15000,.35],[30000,.38],[50000,.40],[100000,.42],[Infinity,.45]];
+  function tax(p,br){ var t=0,prev=0; for(var i=0;i<br.length;i++){ var cap=br[i][0]; if(p>prev) t+=(Math.min(p,cap)-prev)*br[i][1]; prev=cap; } return Math.max(0,t); }
+  function marginal(p){ var e=[1400,5000,8800,15000,30000,50000,100000,Infinity], r=[.06,.15,.24,.35,.38,.40,.42,.45]; for(var i=0;i<e.length;i++){ if(p<=e[i]) return r[i]; } return .45; }
+  function laborDed(g){ if(g<=500) return g*.70; if(g<=1500) return 350+(g-500)*.40; if(g<=4500) return 750+(g-1500)*.15; if(g<=10000) return 1200+(g-4500)*.05; return Math.min(2000,1475+(g-10000)*.02); }
+  function num(id){ var el=document.getElementById(id); return el; }
+  function parse(v){ v=(v||'').replace(/[^0-9.]/g,''); var n=parseFloat(v); return isNaN(n)?0:n; }
+  function fmtMan(v){ // v in 만원 units -> '324.0만 원'
+    var s=(Math.round(v*10)/10).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
+    return s+'만 원';
+  }
+  function fmtWon(v){ return Math.round(v).toLocaleString('ko-KR')+'원'; }
+
+  var inBase=document.getElementById('in-base'), inGross=document.getElementById('in-gross'), inMeal=document.getElementById('in-meal');
+
+  function render(){
+    var base=parse(inBase.value); // 만원
+    var meal=parse(inMeal.value); // 만원 per month
+    var p=Math.max(0,base); // 과표 만원
+    var o=tax(p,OLD), n=tax(p,NEW);
+    var saveBase=(o-n)*10000*1.1; // 원, 지방세 10% 포함
+    var addTax=Math.max(0, Math.min(meal,25)-Math.min(meal,20)); // 월 추가 비과세 (만원)
+    var addTaxYr=addTax*12; // 만원
+    var mr=marginal(p);
+    var saveMeal=addTaxYr*10000*mr*1.1;
+    var total=saveBase+saveMeal;
+
+    document.getElementById('res-badge').textContent='과세표준 '+base.toLocaleString('ko-KR')+'만 원 · 식대 '+meal.toLocaleString('ko-KR')+'만 원';
+    document.getElementById('total-amt').innerHTML=Math.round(total).toLocaleString('ko-KR')+'<small>원</small>';
+    var sub='과표구간 상향 <b>'+fmtWon(saveBase)+'</b> + 식대 비과세 <b>'+fmtWon(saveMeal)+'</b>';
+    if(total>0) sub+=' · 월 약 '+fmtWon(total/12); else sub+=' · 절감액 없음';
+    document.getElementById('total-sub').innerHTML=sub;
+
+    document.getElementById('card-base').innerHTML=Math.round(saveBase).toLocaleString('ko-KR')+'<small>원</small>';
+    document.getElementById('card-base-meta').textContent='산출세액 '+fmtMan(o*1.1)+' → '+fmtMan(n*1.1)+' (지방세 포함)';
+    document.getElementById('card-meal').innerHTML=Math.round(saveMeal).toLocaleString('ko-KR')+'<small>원</small>';
+    document.getElementById('card-meal-meta').textContent=(addTaxYr>0? ('추가 비과세 연 '+addTaxYr.toLocaleString('ko-KR')+'만 원 × '+(mr*100)+'%') : '월 20만 원 이하 식대는 이미 전액 비과세');
+
+    document.getElementById('t-b0').textContent=base.toLocaleString('ko-KR')+'만 원';
+    document.getElementById('t-b1').textContent=base.toLocaleString('ko-KR')+'만 원';
+    document.getElementById('t-bd').textContent='0';
+    document.getElementById('t-s0').textContent=fmtMan(o);
+    document.getElementById('t-s1').textContent=fmtMan(n);
+    document.getElementById('t-sd').textContent=(o-n>0?'−':'')+fmtMan(o-n);
+    document.getElementById('t-l0').textContent=fmtMan(o*1.1);
+    document.getElementById('t-l1').textContent=fmtMan(n*1.1);
+    document.getElementById('t-ld').textContent=(o-n>0?'−':'')+fmtMan((o-n)*1.1);
+    document.getElementById('t-m1').textContent=addTaxYr>0? (addTaxYr.toLocaleString('ko-KR')+'만 원') : '0';
+    document.getElementById('t-md').textContent=addTaxYr>0? ('+'+addTaxYr.toLocaleString('ko-KR')+'만 원') : '0';
+    document.getElementById('t-tot').textContent=(total>0?'−':'')+(Math.round(total/1000)/10).toLocaleString('ko-KR')+'만 원';
+
+    var fx='';
+    fx+='산출세액(현행) = '+fmtMan(o)+'  /  산출세액(개편) = '+fmtMan(n)+'\n';
+    fx+='과표 절감 = ('+fmtMan(o)+' − '+fmtMan(n)+') × 1.1(지방소득세) = '+fmtWon(saveBase)+'\n';
+    fx+='식대 추가 비과세(연) = (min(식대,25) − min(식대,20)) × 12 = '+addTaxYr.toLocaleString('ko-KR')+'만 원\n';
+    fx+='식대 절감 = '+addTaxYr.toLocaleString('ko-KR')+'만 원 × 한계세율 '+(mr*100)+'% × 1.1 = '+fmtWon(saveMeal)+'\n';
+    fx+='세율표(개편안): 1,500만 원 이하 6% · 1,500~5,300만 15% · 5,300~8,800만 24% · 8,800만~1.5억 35% …';
+    document.getElementById('fx').textContent=fx;
+  }
+
+  function bindQuick(attr, input, cb){
+    document.querySelectorAll('[data-'+attr+']').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('[data-'+attr+']').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        input.value=parseInt(b.getAttribute('data-'+attr),10).toLocaleString('ko-KR');
+        cb && cb();
+        render();
+      });
+    });
+  }
+  bindQuick('base', inBase);
+  bindQuick('meal', inMeal);
+  [inBase,inMeal].forEach(function(el){ el.addEventListener('input', render); });
+  document.getElementById('btn-est').addEventListener('click', function(){
+    var g=parse(inGross.value);
+    var d=laborDed(g);
+    var est=Math.max(0, g-d-150);
+    inBase.value=Math.round(est).toLocaleString('ko-KR');
+    document.querySelectorAll('[data-base]').forEach(function(x){x.classList.remove('on');});
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
